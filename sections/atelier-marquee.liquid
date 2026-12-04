@@ -1,0 +1,31 @@
+<div class="k-marquee" aria-label="Atelier Credentials">
+  <div class="k-marquee__track">
+    {%- for i in (1..2) -%}
+      <div class="k-marquee__group" {% if i == 2 %}aria-hidden="true"{% endif %}>
+        <span class="k-marquee__item">{{ section.settings.item_1 | default: '925 HALLMARKED FINE SILVER' }}</span>
+        <span class="k-marquee__dot" aria-hidden="true">&#10022;</span>
+        <span class="k-marquee__item">{{ section.settings.item_2 | default: 'HANDCRAFTED IN RANIKHET, KUMAON' }}</span>
+        <span class="k-marquee__dot" aria-hidden="true">&#10022;</span>
+        <span class="k-marquee__item">{{ section.settings.item_3 | default: 'SHRI GANESH JEWELLERS ARCHIVE' }}</span>
+        <span class="k-marquee__dot" aria-hidden="true">&#10022;</span>
+        <span class="k-marquee__item">{{ section.settings.item_4 | default: 'INSURED DELIVERY ACROSS INDIA' }}</span>
+        <span class="k-marquee__dot" aria-hidden="true">&#10022;</span>
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Atelier Heritage Marquee",
+  "settings": [
+    { "type": "text", "id": "item_1", "label": "Credential 1", "default": "925 HALLMARKED FINE SILVER" },
+    { "type": "text", "id": "item_2", "label": "Credential 2", "default": "HANDCRAFTED IN RANIKHET, KUMAON" },
+    { "type": "text", "id": "item_3", "label": "Credential 3", "default": "SHRI GANESH JEWELLERS ARCHIVE" },
+    { "type": "text", "id": "item_4", "label": "Credential 4", "default": "INSURED DELIVERY ACROSS INDIA" }
+  ],
+  "presets": [
+    { "name": "Atelier Heritage Marquee" }
+  ]
+}
+{% endschema %}

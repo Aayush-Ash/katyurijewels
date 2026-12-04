@@ -1,0 +1,77 @@
+{
+  "general": {
+    "accessibility": {
+      "skip_to_content": "Skip to content",
+      "close": "Close",
+      "menu": "Menu",
+      "search": "Search",
+      "account": "Account",
+      "cart": "Shopping Bag",
+      "previous": "Previous",
+      "next": "Next"
+    },
+    "search": {
+      "title": "Search the House",
+      "placeholder": "Search necklaces, jhumkas, rings, Ranikhet...",
+      "submit": "Search",
+      "no_results": "No creations matched \"{{ terms }}\".",
+      "results_with_count": {
+        "one": "{{ count }} creation found",
+        "other": "{{ count }} creations found"
+      }
+    },
+    "newsletter": {
+      "label": "Email address",
+      "success": "Thank you for joining the House of Katyuri.",
+      "button_label": "Subscribe"
+    }
+  },
+  "sections": {
+    "header": {
+      "announcement": "Announcement"
+    },
+    "cart": {
+      "title": "Your Bag",
+      "empty": "Your shopping bag is currently empty.",
+      "continue_shopping": "Discover the Collection",
+      "subtotal": "Subtotal",
+      "taxes_and_shipping_policy_at_checkout_html": "Taxes, hallmark certification, and insured delivery calculated at checkout.",
+      "checkout": "Proceed to Checkout",
+      "remove": "Remove",
+      "quantity": "Quantity",
+      "view_cart": "View Full Bag"
+    },
+    "collection": {
+      "empty": "No pieces found in this collection.",
+      "sort_by": "Sort by",
+      "all_pieces": "All Pieces",
+      "filter_all": "All"
+    },
+    "product": {
+      "add_to_cart": "Add to Bag",
+      "sold_out": "Sold Out",
+      "unavailable": "Unavailable",
+      "quantity": "Quantity",
+      "hallmark": "925 Sterling Silver · Hallmarked",
+      "craft_note": "Handcrafted in Kumaon by Shri Ganesh Jewellers",
+      "shipping_note": "Complimentary insured delivery across India"
+    }
+  },
+  "templates": {
+    "404": {
+      "title": "Page not found",
+      "subtext": "The page you are looking for may have moved or been archived.",
+      "link": "Return to Home"
+    },
+    "contact": {
+      "form": {
+        "name": "Full Name",
+        "email": "Email Address",
+        "phone": "Phone Number",
+        "comment": "Your Message or Bespoke Inquiry",
+        "send": "Send Inquiry",
+        "post_success": "Thank you for reaching out. Our Ranikhet concierge will respond shortly."
+      }
+    }
+  }
+}

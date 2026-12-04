@@ -1,0 +1,44 @@
+<section class="k-page-hero">
+  <div class="k-container">
+    <p class="k-page-eyebrow">SEARCH ARCHIVE</p>
+    <h1 class="k-page-title">{{ 'general.search.title' | t }}</h1>
+    <form action="{{ routes.search_url }}" method="get" role="search" style="max-width:520px;margin:1.75rem auto 0;display:flex;border-bottom:1px solid var(--k-ink);padding-bottom:0.5rem;">
+      <input
+        type="search"
+        name="q"
+        value="{{ search.terms | escape }}"
+        placeholder="{{ 'general.search.placeholder' | t }}"
+        style="flex:1;border:none;background:transparent;font-family:var(--k-font-serif);font-size:1.35rem;color:var(--k-ink);outline:none;"
+      >
+      <button type="submit" class="k-micro-link k-micro-link--plain" style="background:none;border:none;">
+        {{ 'general.search.submit' | t }} &rarr;
+      </button>
+    </form>
+  </div>
+</section>
+
+<section class="k-container" style="padding-block:3.5rem 5rem;">
+  {%- if search.performed -%}
+    {%- if search.results_count == 0 -%}
+      <p style="text-align:center;color:var(--k-ink-muted);">{{ 'general.search.no_results' | t: terms: search.terms }}</p>
+    {%- else -%}
+      <p style="margin-bottom:2rem;font-size:0.78rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--k-ink-muted);">
+        {{ 'general.search.results_with_count' | t: count: search.results_count }}
+      </p>
+      <div class="k-product-grid">
+        {%- for item in search.results -%}
+          {%- if item.object_type == 'product' -%}
+            {%- render 'product-card', product: item -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Main Search",
+  "settings": []
+}
+{% endschema %}

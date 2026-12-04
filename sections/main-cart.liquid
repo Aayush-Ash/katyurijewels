@@ -1,0 +1,67 @@
+<section class="k-page-hero">
+  <div class="k-container">
+    <p class="k-page-eyebrow">THE HOUSE OF KATYURI</p>
+    <h1 class="k-page-title">{{ 'sections.cart.title' | t }}</h1>
+  </div>
+</section>
+
+<section class="k-container" style="padding-block:3.5rem 5rem;max-width:920px;">
+  {%- if cart == empty -%}
+    <div style="text-align:center;padding:3rem 0;">
+      <p style="color:var(--k-ink-muted);margin-bottom:1.75rem;">{{ 'sections.cart.empty' | t }}</p>
+      <a href="{{ routes.all_products_collection_url }}" class="k-micro-link">
+        {{ 'sections.cart.continue_shopping' | t }} <span aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+  {%- else -%}
+    <form action="{{ routes.cart_url }}" method="post">
+      <div class="k-cart-items">
+        {%- for item in cart.items -%}
+          <div class="k-cart-item" style="grid-template-columns:100px 1fr;">
+            {%- if item.image != blank -%}
+              <img class="k-cart-item__img" style="width:100px;height:110px;" src="{{ item.image | image_url: width: 260 }}" alt="{{ item.title | escape }}">
+            {%- endif -%}
+            <div style="display:flex;justify-content:space-between;gap:1rem;align-items:center;flex-wrap:wrap;">
+              <div>
+                <a href="{{ item.url }}" class="k-cart-item__title" style="font-size:1.3rem;">{{ item.product.title }}</a>
+                <div class="k-cart-item__price">{{ item.final_price | money }}</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:1.5rem;">
+                <input
+                  type="number"
+                  name="updates[]"
+                  value="{{ item.quantity }}"
+                  min="0"
+                  aria-label="{{ 'sections.cart.quantity' | t }}"
+                  style="width:68px;padding:0.45rem;border:1px solid var(--k-border);background:var(--k-surface-soft);text-align:center;"
+                >
+                <div style="min-width:90px;text-align:right;font-weight:500;">{{ item.final_line_price | money }}</div>
+              </div>
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:2rem;margin-top:2.5rem;">
+        <button type="submit" name="update" class="k-micro-link k-micro-link--plain" style="background:none;border:none;">
+          Update Bag
+        </button>
+        <div style="width:min(360px,100%);">
+          <div class="k-cart-subtotal-row" style="font-size:1.1rem;">
+            <span>{{ 'sections.cart.subtotal' | t }}</span>
+            <strong>{{ cart.total_price | money }}</strong>
+          </div>
+          <p class="k-cart-note">{{ 'sections.cart.taxes_and_shipping_policy_at_checkout_html' | t }}</p>
+          <button type="submit" name="checkout" class="k-btn-primary">{{ 'sections.cart.checkout' | t }}</button>
+        </div>
+      </div>
+    </form>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Main Cart",
+  "settings": []
+}
+{% endschema %}

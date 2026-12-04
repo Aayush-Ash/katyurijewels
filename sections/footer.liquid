@@ -1,0 +1,168 @@
+<footer class="k-footer">
+  <div class="k-container k-footer__upper">
+    <ul class="k-footer__links-left">
+      <li><a href="{{ section.settings.left_link_1_url | default: '/pages/our-story' }}">{{ section.settings.left_link_1_label | default: 'Our Story' }}</a></li>
+      <li><a href="{{ section.settings.left_link_2_url | default: '/pages/showroom' }}">{{ section.settings.left_link_2_label | default: 'Showroom' }}</a></li>
+      <li><a href="{{ section.settings.left_link_3_url | default: '/pages/contact' }}">{{ section.settings.left_link_3_label | default: 'Contact' }}</a></li>
+    </ul>
+
+    <div class="k-footer__brand">
+      <h2 class="k-footer__wordmark">{{ section.settings.brand_wordmark | default: 'KATYURI' }}</h2>
+      <p class="k-footer__tagline">{{ section.settings.brand_tagline | default: 'FINE SILVER JEWELLERY' }}</p>
+    </div>
+
+    <div class="k-footer__right">
+      <ul class="k-footer__links-col">
+        <li><a href="/policies/shipping-policy">Shipping</a></li>
+        <li><a href="/policies/refund-policy">Returns</a></li>
+        <li><a href="/pages/contact">FAQs</a></li>
+      </ul>
+
+      <div class="k-footer__newsletter">
+        <p class="k-footer__newsletter-title">{{ section.settings.newsletter_heading | default: 'Join our kingdom' }}</p>
+        {%- form 'customer', id: 'KatyuriFooterNewsletter' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <div class="k-newsletter-form">
+            <label for="FooterNewsletterEmail" class="k-visually-hidden">{{ 'general.newsletter.label' | t }}</label>
+            <input
+              id="FooterNewsletterEmail"
+              type="email"
+              name="contact[email]"
+              value="{{ form.email }}"
+              placeholder="{{ section.settings.newsletter_placeholder | default: 'Your email address' }}"
+              required
+            >
+            <button type="submit" aria-label="{{ 'general.newsletter.button_label' | t }}">
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
+          {%- if form.posted_successfully? -%}
+            <p class="k-newsletter-status">{{ 'general.newsletter.success' | t }}</p>
+          {%- elsif form.errors -%}
+            <p class="k-newsletter-status">{{ form.errors | default_errors }}</p>
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+    </div>
+  </div>
+
+  <div class="k-footer__bottom">
+    <div class="k-container k-footer__bottom-inner">
+      <div class="k-footer__socials">
+        {%- if settings.social_instagram_link != blank -%}
+          <a href="{{ settings.social_instagram_link }}" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" />
+            </svg>
+          </a>
+        {%- endif -%}
+        {%- if settings.social_pinterest_link != blank -%}
+          <a href="{{ settings.social_pinterest_link }}" target="_blank" rel="noopener" aria-label="Pinterest">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M9.5 18.5l1.5-6.5m-1-2a3 3 0 1 1 5.5 1.5c-.5 1.8-2.2 2.5-3.5 1.5" />
+            </svg>
+          </a>
+        {%- endif -%}
+        {%- if settings.social_youtube_link != blank -%}
+          <a href="{{ settings.social_youtube_link }}" target="_blank" rel="noopener" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="2.5" y="5.5" width="19" height="13" rx="3" />
+              <polygon points="10,9 16,12 10,15" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
+        {%- endif -%}
+        {%- if settings.social_whatsapp_link != blank -%}
+          <a href="{{ settings.social_whatsapp_link }}" target="_blank" rel="noopener" aria-label="Concierge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5.1A8.5 8.5 0 1 1 21 11.5z" />
+            </svg>
+          </a>
+        {%- endif -%}
+      </div>
+
+      <div class="k-footer__copy">
+        {{ section.settings.copyright_text | default: '© 2026 Katyuri Fine Silver Jewellery. All rights reserved.' }}
+      </div>
+
+      <div class="k-footer__legal">
+        <a href="/policies/terms-of-service">Terms &amp; Conditions</a>
+        <span aria-hidden="true">|</span>
+        <a href="/policies/privacy-policy">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "brand_wordmark",
+      "label": "Center Wordmark",
+      "default": "KATYURI"
+    },
+    {
+      "type": "text",
+      "id": "brand_tagline",
+      "label": "Center Sub-Tagline",
+      "default": "FINE SILVER JEWELLERY"
+    },
+    {
+      "type": "text",
+      "id": "left_link_1_label",
+      "label": "Left Link 1 Label",
+      "default": "Our Story"
+    },
+    {
+      "type": "url",
+      "id": "left_link_1_url",
+      "label": "Left Link 1 URL"
+    },
+    {
+      "type": "text",
+      "id": "left_link_2_label",
+      "label": "Left Link 2 Label",
+      "default": "Showroom"
+    },
+    {
+      "type": "url",
+      "id": "left_link_2_url",
+      "label": "Left Link 2 URL"
+    },
+    {
+      "type": "text",
+      "id": "left_link_3_label",
+      "label": "Left Link 3 Label",
+      "default": "Contact"
+    },
+    {
+      "type": "url",
+      "id": "left_link_3_url",
+      "label": "Left Link 3 URL"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_heading",
+      "label": "Newsletter Heading",
+      "default": "Join our kingdom"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_placeholder",
+      "label": "Newsletter Placeholder",
+      "default": "Your email address"
+    },
+    {
+      "type": "text",
+      "id": "copyright_text",
+      "label": "Copyright Notice",
+      "default": "© 2026 Katyuri Fine Silver Jewellery. All rights reserved."
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,37 @@
+<section class="k-page-hero">
+  <div class="k-container">
+    <p class="k-page-eyebrow">OUR STORY &middot; SHRI GANESH JEWELLERS</p>
+    <h1 class="k-page-title">{{ page.title | default: 'Rooted in Heritage. Made for Today.' }}</h1>
+    <p class="k-page-lead">
+      Inspired by the royal lineage of Kumaon and the serene landscape of Ranikhet, each piece is a celebration of timeless beauty, quiet strength, and feminine legacy.
+    </p>
+  </div>
+</section>
+
+<section class="k-split-story">
+  <div class="k-split-story__media">
+    <img src="{{ 'story-beyond-ordinary.jpg' | asset_url }}" alt="Katyuri Kumaon Heritage Craftsmanship" loading="lazy">
+  </div>
+  <div class="k-split-story__body">
+    <div class="k-split-story__inner">
+      <h2 class="k-split-story__heading">Crafted from culture,<br>not trends.</h2>
+      <p class="k-split-story__copy">
+        {%- if page.content != blank -%}
+          {{ page.content }}
+        {%- else -%}
+          Founded as the fine silver house of Shri Ganesh Jewellers in Ranikhet, Uttarakhand, Katyuri preserves centuries-old Kumaoni metalwork in pure 925 hallmarked silver. Every choker, chandbali, and kada carries the quiet stillness of Himalayan stone temples and the enduring warmth of heirloom craft.
+        {%- endif -%}
+      </p>
+      <a href="{{ routes.all_products_collection_url }}" class="k-micro-link k-micro-link--plain">
+        EXPLORE THE ARCHIVE <span aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Page — Our Story",
+  "settings": []
+}
+{% endschema %}

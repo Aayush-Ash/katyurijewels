@@ -1,0 +1,62 @@
+<section class="k-page-hero">
+  <div class="k-container">
+    <p class="k-page-eyebrow">GET IN TOUCH</p>
+    <h1 class="k-page-title">{{ page.title | default: 'Contact Us' }}</h1>
+    <p class="k-page-lead">
+      We would love to hear from you. Reach out for orders, custom bridal commissions, or questions regarding our hallmarked silver jewellery.
+    </p>
+  </div>
+</section>
+
+<section class="k-container k-contact-grid">
+  <div>
+    <h2 class="k-serif" style="font-size:2rem;margin:0 0 1rem;">House Concierge</h2>
+    <p style="color:var(--k-ink-muted);line-height:1.72;margin:0 0 2rem;">
+      Whether you are inquiring about sizing, insured shipping across India, or a bespoke heirloom crafted in Ranikhet, our team responds within one business day.
+    </p>
+    <div class="k-pdp__specs">
+      <div class="k-pdp__spec-row"><span>Atelier</span><span>Shri Ganesh Jewellers, Ranikhet</span></div>
+      <div class="k-pdp__spec-row"><span>Concierge</span><span>Monday &ndash; Saturday, 10 AM &ndash; 7 PM IST</span></div>
+      <div class="k-pdp__spec-row"><span>Shipping</span><span>Complimentary Insured Delivery Across India</span></div>
+    </div>
+  </div>
+
+  <div>
+    {%- form 'contact', id: 'KatyuriContactForm' -%}
+      {%- if form.posted_successfully? -%}
+        <p style="padding:1rem;border:1px solid var(--k-ink);background:var(--k-surface-soft);margin-bottom:1.5rem;">
+          {{ 'templates.contact.form.post_success' | t }}
+        </p>
+      {%- elsif form.errors -%}
+        <div style="padding:1rem;border:1px solid #7c2d2d;margin-bottom:1.5rem;">
+          {{ form.errors | default_errors }}
+        </div>
+      {%- endif -%}
+
+      <div class="k-form-field">
+        <label for="ContactName">{{ 'templates.contact.form.name' | t }}</label>
+        <input id="ContactName" type="text" name="contact[name]" value="{{ form.name }}" required>
+      </div>
+      <div class="k-form-field">
+        <label for="ContactEmail">{{ 'templates.contact.form.email' | t }}</label>
+        <input id="ContactEmail" type="email" name="contact[email]" value="{{ form.email }}" required>
+      </div>
+      <div class="k-form-field">
+        <label for="ContactPhone">{{ 'templates.contact.form.phone' | t }}</label>
+        <input id="ContactPhone" type="tel" name="contact[phone]" value="{{ form.phone }}">
+      </div>
+      <div class="k-form-field">
+        <label for="ContactMessage">{{ 'templates.contact.form.comment' | t }}</label>
+        <textarea id="ContactMessage" name="contact[body]" rows="5" required>{{ form.body }}</textarea>
+      </div>
+      <button type="submit" class="k-btn-primary">{{ 'templates.contact.form.send' | t }}</button>
+    {%- endform -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Page — Contact",
+  "settings": []
+}
+{% endschema %}

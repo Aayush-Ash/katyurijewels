@@ -1,0 +1,31 @@
+<div id="KatyuriSearchDrawer" class="k-drawer k-drawer--top" aria-hidden="true">
+  <div class="k-drawer__backdrop"></div>
+  <div class="k-drawer__panel" role="dialog" aria-modal="true" aria-label="{{ 'general.search.title' | t }}">
+    <div class="k-container" style="padding-block: 2rem;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;">
+        <span style="font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--k-ink-muted);">
+          {{ 'general.search.title' | t }}
+        </span>
+        <button type="button" class="k-icon-btn" data-drawer-close aria-label="{{ 'general.accessibility.close' | t }}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form action="{{ routes.search_url }}" method="get" role="search" style="display:flex;border-bottom:1px solid var(--k-ink);padding-bottom:0.6rem;gap:1rem;">
+        <input
+          type="search"
+          name="q"
+          value="{{ search.terms | escape }}"
+          placeholder="{{ 'general.search.placeholder' | t }}"
+          aria-label="{{ 'general.search.placeholder' | t }}"
+          style="flex:1;border:none;background:transparent;font-family:var(--k-font-serif);font-size:1.65rem;color:var(--k-ink);outline:none;"
+        >
+        <button type="submit" class="k-micro-link k-micro-link--plain" style="background:none;border:none;">
+          {{ 'general.search.submit' | t }} &rarr;
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

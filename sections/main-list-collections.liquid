@@ -1,0 +1,37 @@
+<section class="k-page-hero">
+  <div class="k-container">
+    <p class="k-page-eyebrow">COLLECTIONS</p>
+    <h1 class="k-page-title">The House Archive</h1>
+    <p class="k-page-lead">Explore handcrafted 925 silver heirlooms from Kumaon by category.</p>
+  </div>
+</section>
+
+<section class="k-container" style="padding-block:3.5rem 5rem;">
+  <div class="k-product-grid">
+    {%- for collection in collections -%}
+      <article class="k-product-card">
+        <a href="{{ collection.url }}" class="k-product-card__media">
+          {%- if collection.featured_image != blank -%}
+            <img src="{{ collection.featured_image | image_url: width: 900 }}" alt="{{ collection.title | escape }}" loading="lazy">
+          {%- else -%}
+            <img src="{{ 'product-ranikhet-choker.jpg' | asset_url }}" alt="{{ collection.title | escape }}" loading="lazy">
+          {%- endif -%}
+        </a>
+        <div class="k-product-card__meta">
+          <div>
+            <a href="{{ collection.url }}" class="k-product-card__title">{{ collection.title }}</a>
+            <div class="k-product-card__price">{{ collection.all_products_count }} Pieces</div>
+          </div>
+          <a href="{{ collection.url }}" class="k-product-card__bag" aria-label="View {{ collection.title | escape }}">&rarr;</a>
+        </div>
+      </article>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collections List",
+  "settings": []
+}
+{% endschema %}

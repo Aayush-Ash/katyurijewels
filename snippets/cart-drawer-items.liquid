@@ -1,0 +1,81 @@
+{%- if cart == empty -%}
+  <div class="k-drawer__body">
+    <p style="color: var(--k-ink-muted); padding: 2rem 0;">{{ 'sections.cart.empty' | t }}</p>
+    <a href="{{ routes.all_products_collection_url }}" class="k-micro-link">
+      {{ 'sections.cart.continue_shopping' | t }} <span aria-hidden="true">&rarr;</span>
+    </a>
+  </div>
+{%- else -%}
+  <div class="k-drawer__body">
+    <div class="k-cart-items">
+      {%- for item in cart.items -%}
+        <div class="k-cart-item">
+          {%- if item.image != blank -%}
+            <img
+              class="k-cart-item__img"
+              src="{{ item.image | image_url: width: 200 }}"
+              alt="{{ item.title | escape }}"
+              loading="lazy"
+            >
+          {%- endif -%}
+          <div>
+            <a href="{{ item.url }}" class="k-cart-item__title">{{ item.product.title }}</a>
+            {%- unless item.product.has_only_default_variant -%}
+              <div style="font-size: 0.78rem; color: var(--k-ink-muted);">{{ item.variant.title }}</div>
+            {%- endunless -%}
+            <div class="k-cart-item__price">{{ item.final_line_price | money }}</div>
+
+            <div class="k-cart-item__controls">
+              <div class="k-qty-box">
+                <button
+                  type="button"
+                  data-cart-change
+                  data-key="{{ item.key }}"
+                  data-qty="{{ item.quantity | minus: 1 }}"
+                  aria-label="Decrease quantity"
+                >
+                  &minus;
+                </button>
+                <span>{{ item.quantity }}</span>
+                <button
+                  type="button"
+                  data-cart-change
+                  data-key="{{ item.key }}"
+                  data-qty="{{ item.quantity | plus: 1 }}"
+                  aria-label="Increase quantity"
+                >
+                  +
+                </button>
+              </div>
+              <button
+                type="button"
+                data-cart-change
+                data-key="{{ item.key }}"
+                data-qty="0"
+                style="background:none;border:none;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--k-ink-muted);text-decoration:underline;"
+              >
+                {{ 'sections.cart.remove' | t }}
+              </button>
+            </div>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+
+  <div class="k-drawer__foot">
+    <div class="k-cart-subtotal-row">
+      <span>{{ 'sections.cart.subtotal' | t }}</span>
+      <strong>{{ cart.total_price | money }}</strong>
+    </div>
+    <p class="k-cart-note">{{ settings.free_shipping_threshold_text }}</p>
+    <a href="{{ routes.cart_url }}" class="k-btn-primary" style="display:block;text-align:center;margin-bottom:0.6rem;">
+      {{ 'sections.cart.view_cart' | t }}
+    </a>
+    <form action="{{ routes.cart_url }}" method="post">
+      <button type="submit" name="checkout" class="k-btn-primary">
+        {{ 'sections.cart.checkout' | t }}
+      </button>
+    </form>
+  </div>
+{%- endif -%}

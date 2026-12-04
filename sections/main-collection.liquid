@@ -1,0 +1,74 @@
+<section class="k-page-hero">
+  <div class="k-container">
+    <p class="k-page-eyebrow">THE HOUSE OF KATYURI</p>
+    <h1 class="k-page-title">{{ collection.title }}</h1>
+    {%- if collection.description != blank -%}
+      <div class="k-page-lead">{{ collection.description }}</div>
+    {%- else -%}
+      <p class="k-page-lead">Fine 925 silver heirlooms handcrafted in Kumaon — quiet silhouettes shaped by heritage, not trends.</p>
+    {%- endif -%}
+  </div>
+</section>
+
+<section class="k-container" style="padding-bottom: 5rem;">
+  <div class="k-collection-toolbar">
+    <div class="k-filter-pills" role="navigation" aria-label="Collection categories">
+      <a href="{{ routes.all_products_collection_url }}" class="k-filter-pill {% if collection.handle == 'all' %}is-active{% endif %}">All Jewellery</a>
+      <a href="/collections/necklaces" class="k-filter-pill {% if collection.handle == 'necklaces' %}is-active{% endif %}">Necklaces</a>
+      <a href="/collections/earrings" class="k-filter-pill {% if collection.handle == 'earrings' %}is-active{% endif %}">Earrings</a>
+      <a href="/collections/rings" class="k-filter-pill {% if collection.handle == 'rings' %}is-active{% endif %}">Rings</a>
+      <a href="/collections/bracelets" class="k-filter-pill {% if collection.handle == 'bracelets' %}is-active{% endif %}">Bracelets</a>
+      <a href="/collections/pendants" class="k-filter-pill {% if collection.handle == 'pendants' %}is-active{% endif %}">Pendants</a>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <span style="font-size:0.74rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--k-ink-muted);">
+        {{ collection.products_count }} {{ collection.products_count | pluralize: 'Piece', 'Pieces' }}
+      </span>
+      <select
+        class="k-sort-select"
+        aria-label="{{ 'sections.collection.sort_by' | t }}"
+        onchange="window.location.search = '?sort_by=' + this.value;"
+      >
+        {%- for option in collection.sort_options -%}
+          <option value="{{ option.value }}" {% if option.value == collection.sort_by %}selected{% endif %}>
+            {{ option.name }}
+          </option>
+        {%- endfor -%}
+      </select>
+    </div>
+  </div>
+
+  {%- paginate collection.products by 16 -%}
+    {%- if collection.products_count == 0 -%}
+      <div style="text-align:center;padding:4rem 0;">
+        <p style="color:var(--k-ink-muted);margin-bottom:1.5rem;">{{ 'sections.collection.empty' | t }}</p>
+        <a href="{{ routes.all_products_collection_url }}" class="k-micro-link">View All Jewellery &rarr;</a>
+      </div>
+    {%- else -%}
+      <div class="k-product-grid">
+        {%- for product in collection.products -%}
+          {%- render 'product-card', product: product -%}
+        {%- endfor -%}
+      </div>
+
+      {%- if paginate.pages > 1 -%}
+        <nav style="display:flex;justify-content:center;gap:1.5rem;margin-top:3.5rem;" aria-label="Pagination">
+          {%- if paginate.previous -%}
+            <a href="{{ paginate.previous.url }}" class="k-micro-link">&larr; Previous</a>
+          {%- endif -%}
+          {%- if paginate.next -%}
+            <a href="{{ paginate.next.url }}" class="k-micro-link">Next &rarr;</a>
+          {%- endif -%}
+        </nav>
+      {%- endif -%}
+    {%- endif -%}
+  {%- endpaginate -%}
+</section>
+
+{% schema %}
+{
+  "name": "Main Collection Grid",
+  "settings": []
+}
+{% endschema %}

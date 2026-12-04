@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>KATYURI — Fine Silver Jewellery | Editorial Storefront Preview</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    >
+    <style>
+      :root {
+        --k-bg: #EDE6DC;
+        --k-surface-soft: #F3EDE5;
+        --k-card-studio: #CFC3B5;
+        --k-ink: #221C18;
+        --k-ink-muted: #5E544C;
+        --k-border: #D3C8BA;
+        --k-dark-bg: #1F1A17;
+        --k-dark-ink: #F3EDE5;
+        --k-font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+        --k-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        --k-text-base: 15px;
+        --k-container: 1440px;
+        --k-gutter: clamp(1.25rem, 3.2vw, 3rem);
+        --k-ease: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .k-view { display: none; }
+      .k-view.is-active { display: block; }
+      .k-toast {
+        position: fixed;
+        bottom: 1.75rem;
+        left: 50%;
+        transform: translateX(-50%) translateY(20px);
+        background: var(--k-dark-bg);
+        color: var(--k-dark-ink);
+        border: 1px solid rgba(176, 141, 87, 0.45);
+        padding: 0.8rem 1.6rem;
+        font-size: 0.74rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease, transform 0.35s var(--k-ease);
+        z-index: 220;
+      }
+      .k-toast.is-visible {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+    </style>
+    <link rel="stylesheet" href="assets/theme.css">
+  </head>
+
+  <body class="k-body">
+    <!-- 1. ANNOUNCEMENT BAR -->
+    <div class="k-announcement" role="region" aria-label="Announcement">
+      <div class="k-container k-announcement__inner">
+        <span>Timeless Elegance. Rooted in Kumaon.</span>
+        <span class="k-announcement__sparkle" aria-hidden="true">&#10022;</span>
+        <span>Complimentary Shipping Across India</span>
+      </div>
+    </div>
+
+    <!-- 2. HEADER -->
+    <header class="k-header-wrapper is-sticky">
+      <div class="k-container k-header">
+        <div class="k-header__left">
+          <button type="button" class="k-icon-btn k-mobile-toggle" data-drawer-open="KatyuriMobileMenu" aria-label="Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+              <path d="M3 6h18M3 12h18M3 18h18" />
+            </svg>
+          </button>
+
+          <button type="button" class="k-icon-btn" data-drawer-open="KatyuriSearchDrawer" aria-label="Search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" />
+            </svg>
+          </button>
+
+          <nav aria-label="Primary left navigation">
+            <ul class="k-header__nav">
+              <li><a href="#shop" data-route="shop" data-category="all" class="k-header__link">New Arrivals</a></li>
+              <li><a href="#necklaces" data-route="shop" data-category="necklaces" class="k-header__link">Necklaces</a></li>
+              <li><a href="#earrings" data-route="shop" data-category="earrings" class="k-header__link">Earrings</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <a href="#home" data-route="home" class="k-header__logo" aria-label="Katyuri Home">
+          <span class="k-header__wordmark">KATYURI</span>
+        </a>
+
+        <div class="k-header__right">
+          <nav aria-label="Primary right navigation">
+            <ul class="k-header__nav">
+              <li><a href="#rings" data-route="shop" data-category="rings" class="k-header__link">Rings &amp; Cuffs</a></li>
+              <li><a href="#our-story" data-route="our-story" class="k-header__link">The House</a></li>
+            </ul>
+          </nav>
+
+          <div class="k-header__icons">
+            <a href="#showroom" data-route="showroom" class="k-icon-btn" aria-label="Showroom & Account">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5" />
+              </svg>
+            </a>
+
+            <button type="button" class="k-icon-btn" data-drawer-open="KatyuriCartDrawer" aria-label="Shopping Bag">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                <path d="M6 7h12l1 13H5L6 7z" />
+                <path d="M9 7V5a3 3 0 0 1 6 0v2" />
+              </svg>
+              <span class="k-cart-badge" id="PreviewCartBadge" data-count="0">0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="MainContent">
+      <!-- ==================== HOME VIEW ==================== -->
+      <div id="view-home" class="k-view is-active">
+        <!-- Hero -->
+        <section class="k-hero">
+          <div class="k-hero__media">
+            <img src="assets/hero-kumaon-legacy.jpg" alt="A Legacy, Reimagined — Katyuri Fine Silver Jewellery">
+          </div>
+          <div class="k-hero__scrim" aria-hidden="true"></div>
+          <div class="k-hero__content">
+            <div class="k-container">
+              <div class="k-hero__inner">
+                <p class="k-hero__eyebrow">THE HOUSE OF KATYURI &middot; EST. RANIKHET</p>
+                <h1 class="k-hero__title">A LEGACY,<br>REIMAGINED.</h1>
+                <p class="k-hero__subtitle">Where Kumaon heritage meets the modern world.</p>
+                <div class="k-hero__cta-wrap">
+                  <a href="#shop" data-route="shop" data-category="all" class="k-micro-link">
+                    DISCOVER THE COLLECTION <span aria-hidden="true">&rarr;</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="k-hero__scroll-cue" aria-hidden="true">
+            <span>SCROLL</span>
+            <span class="k-hero__scroll-line"></span>
+          </div>
+        </section>
+
+        <!-- Atelier Heritage Marquee -->
+        <div class="k-marquee" aria-label="Atelier Credentials">
+          <div class="k-marquee__track">
+            <div class="k-marquee__group">
+              <span class="k-marquee__item">925 HALLMARKED FINE SILVER</span>
+              <span class="k-marquee__dot" aria-hidden="true">&#10022;</span>
+              <span class="k-marquee__item">HANDCRAFTED IN RANIKHET, KUMAON</span>
+              <span class="k-marquee__dot" aria-hidden="true">&#10022;</span>
+              <span class="k-marquee__item">SHRI GANESH JEWELLERS ARCHIVE</span>
+              <span class="k-marquee__dot" aria-hidden="true">&#10022;</span>
+              <span class="k-marquee__item">INSURED DELIVERY ACROSS INDIA</span>
+              <span class="k-marquee__dot" aria-hidden="true">&#10022;</span>
+            </div>
+            <div class="k-marquee__group" aria-hidden="true">
+              <span class="k-marquee__item">925 HALLMARKED FINE SILVER</span>
+              <span class="k-marquee__dot">&#10022;</span>
+              <span class="k-marquee__item">HANDCRAFTED IN RANIKHET, KUMAON</span>
+              <span class="k-marquee__dot">&#10022;</span>
+              <span class="k-marquee__item">SHRI GANESH JEWELLERS ARCHIVE</span>
+              <span class="k-marquee__dot">&#10022;</span>
+              <span class="k-marquee__item">INSURED DELIVERY ACROSS INDIA</span>
+              <span class="k-marquee__dot">&#10022;</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Split Story -->
+        <section class="k-split-story">
+          <div class="k-split-story__media" data-reveal="fade">
+            <img src="assets/story-beyond-ordinary.jpg" alt="Katyuri Kumaon Heritage Craftsmanship">
+          </div>
+          <div class="k-split-story__body">
+            <div class="k-split-story__inner" data-reveal data-reveal-delay="120">
+              <p class="k-split-story__eyebrow">HERITAGE &middot; SHRI GANESH JEWELLERS</p>
+              <h2 class="k-split-story__heading">Beyond<br>the ordinary.</h2>
+              <p class="k-split-story__copy">
+                At Katyuri, we celebrate more than fine silver &mdash; rooted in the royal lineage of Kumaon and the serene hills of Ranikhet, each heirloom piece is crafted with quiet strength and enduring grace.
+              </p>
+              <a href="#our-story" data-route="our-story" class="k-micro-link k-micro-link--plain">
+                OUR STORY <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3-Column Editorial Pillars -->
+        <section class="k-pillars">
+          <div class="k-container">
+            <div class="k-pillars__grid">
+              <a href="#necklaces" data-route="shop" data-category="necklaces" class="k-pillar-card" data-reveal data-reveal-delay="0">
+                <img src="assets/pillar-art-of-silver.jpg" alt="The Art of Silver">
+                <div class="k-pillar-card__scrim" aria-hidden="true"></div>
+                <div class="k-pillar-card__frame" aria-hidden="true"></div>
+                <div class="k-pillar-card__content">
+                  <h3 class="k-pillar-card__title">THE ART<br>OF SILVER</h3>
+                  <span class="k-pillar-card__cta">DISCOVER <span aria-hidden="true">&rarr;</span></span>
+                </div>
+              </a>
+
+              <a href="#earrings" data-route="shop" data-category="earrings" class="k-pillar-card" data-reveal data-reveal-delay="110">
+                <img src="assets/pillar-objects-of-desire.jpg" alt="Objects of Desire">
+                <div class="k-pillar-card__scrim" aria-hidden="true"></div>
+                <div class="k-pillar-card__frame" aria-hidden="true"></div>
+                <div class="k-pillar-card__content">
+                  <h3 class="k-pillar-card__title">OBJECTS<br>OF DESIRE</h3>
+                  <span class="k-pillar-card__cta">EXPLORE <span aria-hidden="true">&rarr;</span></span>
+                </div>
+              </a>
+
+              <a href="#showroom" data-route="showroom" class="k-pillar-card" data-reveal data-reveal-delay="220">
+                <img src="assets/pillar-crafted-in-kumaon.jpg" alt="Crafted in Kumaon">
+                <div class="k-pillar-card__scrim" aria-hidden="true"></div>
+                <div class="k-pillar-card__frame" aria-hidden="true"></div>
+                <div class="k-pillar-card__content">
+                  <h3 class="k-pillar-card__title">CRAFTED<br>IN KUMAON</h3>
+                  <span class="k-pillar-card__cta">EXPLORE <span aria-hidden="true">&rarr;</span></span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Curated For You -->
+        <section class="k-curated">
+          <div class="k-container">
+            <div class="k-section-rule-heading" data-reveal>
+              <h2>CURATED FOR YOU</h2>
+            </div>
+            <div class="k-product-grid" id="PreviewHomeGrid"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== SHOP / COLLECTION VIEW ==================== -->
+      <div id="view-shop" class="k-view">
+        <section class="k-page-hero">
+          <div class="k-container">
+            <p class="k-page-eyebrow">THE HOUSE OF KATYURI</p>
+            <h1 class="k-page-title" id="PreviewShopTitle">All Jewellery</h1>
+            <p class="k-page-lead">Fine 925 silver heirlooms handcrafted in Kumaon &mdash; quiet silhouettes shaped by heritage, not trends.</p>
+          </div>
+        </section>
+
+        <section class="k-container" style="padding-bottom: 5rem;">
+          <div class="k-collection-toolbar">
+            <div class="k-filter-pills" id="PreviewFilterPills">
+              <a href="#all" class="k-filter-pill is-active" data-filter="all">All Jewellery</a>
+              <a href="#necklaces" class="k-filter-pill" data-filter="necklaces">Necklaces</a>
+              <a href="#earrings" class="k-filter-pill" data-filter="earrings">Earrings</a>
+              <a href="#rings" class="k-filter-pill" data-filter="rings">Rings &amp; Cuffs</a>
+              <a href="#pendants" class="k-filter-pill" data-filter="pendants">Pendants</a>
+            </div>
+            <div style="display:flex;align-items:center;gap:1rem;">
+              <span id="PreviewPieceCount" style="font-size:0.74rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--k-ink-muted);"></span>
+              <select class="k-sort-select" id="PreviewSortSelect" aria-label="Sort by">
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="k-product-grid" id="PreviewShopGrid"></div>
+        </section>
+      </div>
+
+      <!-- ==================== PRODUCT DETAIL VIEW ==================== -->
+      <div id="view-product" class="k-view">
+        <section class="k-container k-pdp" id="PreviewPdpContainer"></section>
+      </div>
+
+      <!-- ==================== OUR STORY VIEW ==================== -->
+      <div id="view-our-story" class="k-view">
+        <section class="k-page-hero">
+          <div class="k-container">
+            <p class="k-page-eyebrow">OUR STORY &middot; SHRI GANESH JEWELLERS</p>
+            <h1 class="k-page-title">Rooted in Heritage.<br>Made for Today.</h1>
+            <p class="k-page-lead">
+              Inspired by the royal lineage of Kumaon and the serene landscape of Ranikhet, each piece is a celebration of timeless beauty, quiet strength, and feminine legacy.
+            </p>
+          </div>
+        </section>
+
+        <section class="k-split-story">
+          <div class="k-split-story__media">
+            <img src="assets/story-beyond-ordinary.jpg" alt="Katyuri Kumaon Heritage">
+          </div>
+          <div class="k-split-story__body">
+            <div class="k-split-story__inner">
+              <p class="k-split-story__eyebrow">ATELIER CHRONICLE</p>
+              <h2 class="k-split-story__heading">Crafted from culture,<br>not trends.</h2>
+              <p class="k-split-story__copy">
+                Founded as the fine silver house of Shri Ganesh Jewellers in Ranikhet, Uttarakhand, Katyuri preserves centuries-old Kumaoni metalwork in pure 925 hallmarked silver. Every choker, chandbali, and kada carries the quiet stillness of Himalayan stone temples and the enduring warmth of heirloom craft.
+              </p>
+              <a href="#shop" data-route="shop" data-category="all" class="k-micro-link k-micro-link--plain">
+                EXPLORE THE ARCHIVE <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section class="k-philosophy">
+          <div class="k-container">
+            <div style="text-align: center; max-width: 680px; margin: 0 auto;">
+              <p class="k-page-eyebrow">OUR PHILOSOPHY</p>
+              <h2 class="k-serif" style="font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.12; margin: 0 0 1.25rem;">
+                Jewellery that echoes Himalayan traditions
+              </h2>
+              <p style="color: var(--k-ink-muted); font-size: 0.96rem; line-height: 1.75; margin: 0;">
+                Rooted in the timeless heritage of the Katyuris and the serene landscape of Ranikhet, each piece is a tribute to Uttarakhand's rich culture, crafted with purpose and a spirit that endures.
+              </p>
+            </div>
+            <div class="k-philosophy__grid">
+              <div class="k-philosophy__item">
+                <div class="k-philosophy__num">01</div>
+                <h3 class="k-philosophy__title">Rooted Heritage</h3>
+                <p class="k-philosophy__desc">Inspired by Kumaon's royal lineage and centuries-old Himalayan silverwork.</p>
+              </div>
+              <div class="k-philosophy__item">
+                <div class="k-philosophy__num">02</div>
+                <h3 class="k-philosophy__title">Timeless Beauty</h3>
+                <p class="k-philosophy__desc">Restrained silhouettes designed to outlive seasons and fleeting trends.</p>
+              </div>
+              <div class="k-philosophy__item">
+                <div class="k-philosophy__num">03</div>
+                <h3 class="k-philosophy__title">Crafted With Intent</h3>
+                <p class="k-philosophy__desc">Hand-finished in 925 hallmarked fine silver by Shri Ganesh Jewellers.</p>
+              </div>
+              <div class="k-philosophy__item">
+                <div class="k-philosophy__num">04</div>
+                <h3 class="k-philosophy__title">Meaningful Luxury</h3>
+                <p class="k-philosophy__desc">Every jewel carries a story of quiet strength and feminine legacy.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== SHOWROOM VIEW ==================== -->
+      <div id="view-showroom" class="k-view">
+        <section class="k-page-hero">
+          <div class="k-container">
+            <p class="k-page-eyebrow">PRIVATE APPOINTMENTS &middot; RANIKHET</p>
+            <h1 class="k-page-title">The Ranikhet Showroom</h1>
+            <p class="k-page-lead">
+              Visit our heritage house in the hills of Kumaon to experience bespoke bridal trousseaus, heirloom silver restorations, and private viewings.
+            </p>
+          </div>
+        </section>
+        <section class="k-container k-contact-grid">
+          <div>
+            <h2 class="k-serif" style="font-size:2rem;margin:0 0 1.25rem;">Shri Ganesh Jewellers &mdash; House of Katyuri</h2>
+            <p style="color:var(--k-ink-muted);line-height:1.75;margin:0 0 1.5rem;">
+              Nestled in the pine-scented quiet of Ranikhet, Uttarakhand, our flagship salon welcomes collectors and brides by appointment and walk-in daily.
+            </p>
+            <div class="k-pdp__specs">
+              <div class="k-pdp__spec-row"><span>Location</span><span>Ranikhet, Almora District, Uttarakhand</span></div>
+              <div class="k-pdp__spec-row"><span>Hours</span><span>Monday &ndash; Saturday &middot; 10:30 AM &ndash; 7:30 PM</span></div>
+              <div class="k-pdp__spec-row"><span>Services</span><span>Bridal Consultations &amp; Bespoke Silverwork</span></div>
+            </div>
+            <div style="margin-top:2rem;">
+              <a href="#contact" data-route="contact" class="k-micro-link">BOOK A PRIVATE VIEWING <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </div>
+          <div style="background:var(--k-card-studio);overflow:hidden;aspect-ratio:4/3;">
+            <img src="assets/pillar-crafted-in-kumaon.jpg" alt="Katyuri Showroom Salon" style="width:100%;height:100%;object-fit:cover;">
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== CONTACT VIEW ==================== -->
+      <div id="view-contact" class="k-view">
+        <section class="k-page-hero">
+          <div class="k-container">
+            <p class="k-page-eyebrow">GET IN TOUCH</p>
+            <h1 class="k-page-title">Contact Us</h1>
+            <p class="k-page-lead">
+              We would love to hear from you. Reach out for orders, custom pieces, or any questions about our hallmarked silver jewellery.
+            </p>
+          </div>
+        </section>
+        <section class="k-container k-contact-grid">
+          <div>
+            <h2 class="k-serif" style="font-size:2rem;margin:0 0 1rem;">House Concierge</h2>
+            <p style="color:var(--k-ink-muted);line-height:1.72;margin:0 0 2rem;">
+              Whether you are inquiring about sizing, insured shipping across India, or a bespoke heirloom crafted in Ranikhet, our team responds within one business day.
+            </p>
+            <div class="k-pdp__specs">
+              <div class="k-pdp__spec-row"><span>Atelier</span><span>Shri Ganesh Jewellers, Ranikhet</span></div>
+              <div class="k-pdp__spec-row"><span>Concierge</span><span>Monday &ndash; Saturday, 10 AM &ndash; 7 PM IST</span></div>
+              <div class="k-pdp__spec-row"><span>Shipping</span><span>Complimentary Insured Delivery Across India</span></div>
+            </div>
+          </div>
+          <form id="PreviewContactForm">
+            <div class="k-form-field">
+              <label for="PreviewName">Full Name</label>
+              <input id="PreviewName" type="text" required>
+            </div>
+            <div class="k-form-field">
+              <label for="PreviewEmail">Email Address</label>
+              <input id="PreviewEmail" type="email" required>
+            </div>
+            <div class="k-form-field">
+              <label for="PreviewMessage">Your Message or Bespoke Inquiry</label>
+              <textarea id="PreviewMessage" rows="5" required></textarea>
+            </div>
+            <button type="submit" class="k-btn-primary">Send Inquiry</button>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <!-- 7. EDITORIAL FOOTER -->
+    <footer class="k-footer">
+      <div class="k-container k-footer__upper">
+        <ul class="k-footer__links-left">
+          <li><a href="#our-story" data-route="our-story">Our Story</a></li>
+          <li><a href="#showroom" data-route="showroom">Showroom</a></li>
+          <li><a href="#contact" data-route="contact">Contact</a></li>
+        </ul>
+
+        <div class="k-footer__brand">
+          <h2 class="k-footer__wordmark">KATYURI</h2>
+          <p class="k-footer__tagline">FINE SILVER JEWELLERY</p>
+        </div>
+
+        <div class="k-footer__right">
+          <ul class="k-footer__links-col">
+            <li><a href="#contact" data-route="contact">Shipping</a></li>
+            <li><a href="#contact" data-route="contact">Returns</a></li>
+            <li><a href="#contact" data-route="contact">FAQs</a></li>
+          </ul>
+
+          <div class="k-footer__newsletter">
+            <p class="k-footer__newsletter-title">Join our kingdom</p>
+            <form class="k-newsletter-form" id="PreviewNewsletterForm">
+              <label for="PreviewNewsletterEmail" class="k-visually-hidden">Email address</label>
+              <input id="PreviewNewsletterEmail" type="email" placeholder="Your email address" required>
+              <button type="submit" aria-label="Subscribe"><span aria-hidden="true">&rarr;</span></button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="k-footer__bottom">
+        <div class="k-container k-footer__bottom-inner">
+          <div class="k-footer__socials">
+            <a href="#instagram" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" />
+              </svg>
+            </a>
+            <a href="#pinterest" aria-label="Pinterest">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M9.5 18.5l1.5-6.5m-1-2a3 3 0 1 1 5.5 1.5c-.5 1.8-2.2 2.5-3.5 1.5" />
+              </svg>
+            </a>
+            <a href="#youtube" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="2.5" y="5.5" width="19" height="13" rx="3" />
+                <polygon points="10,9 16,12 10,15" fill="currentColor" stroke="none" />
+              </svg>
+            </a>
+          </div>
+          <div class="k-footer__copy">&copy; 2026 Katyuri Fine Silver Jewellery. All rights reserved.</div>
+          <div class="k-footer__legal">
+            <a href="#contact" data-route="contact">Terms &amp; Conditions</a>
+            <span aria-hidden="true">|</span>
+            <a href="#contact" data-route="contact">Privacy Policy</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- QUICK VIEW MODAL -->
+    <div id="PreviewQuickModal" class="k-modal" aria-hidden="true">
+      <div class="k-modal__backdrop" data-modal-close></div>
+      <div class="k-modal__dialog" role="dialog" aria-modal="true" aria-label="Quick View">
+        <button type="button" class="k-icon-btn k-modal__close" data-modal-close aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 6L6 18M6 6l12 12" /></svg>
+        </button>
+        <div class="k-modal__media">
+          <img id="QuickModalImg" src="" alt="">
+        </div>
+        <div class="k-modal__body">
+          <p class="k-page-eyebrow">KATYURI ARCHIVE · 925 SILVER</p>
+          <h2 id="QuickModalTitle" class="k-pdp__title" style="font-size:2.15rem;"></h2>
+          <div id="QuickModalPrice" class="k-pdp__price"></div>
+          <p id="QuickModalDesc" class="k-pdp__desc"></p>
+          <button type="button" id="QuickModalAdd" class="k-btn-primary">Add to Bag</button>
+          <a href="#" id="QuickModalFullLink" class="k-micro-link k-micro-link--plain" style="margin-top:1.25rem;align-self:flex-start;">
+            VIEW FULL DETAILS <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- DRAWERS -->
+    <div id="KatyuriMobileMenu" class="k-drawer k-drawer--left" aria-hidden="true">
+      <div class="k-drawer__backdrop"></div>
+      <div class="k-drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
+        <div class="k-drawer__head">
+          <h2 class="k-drawer__title">KATYURI</h2>
+          <button type="button" class="k-icon-btn" data-drawer-close aria-label="Close">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 6L6 18M6 6l12 12" /></svg>
+          </button>
+        </div>
+        <div class="k-drawer__body">
+          <ul class="k-mobile-nav-list">
+            <li><a href="#shop" data-route="shop" data-category="all" data-drawer-close>New Arrivals <span>&rarr;</span></a></li>
+            <li><a href="#necklaces" data-route="shop" data-category="necklaces" data-drawer-close>Necklaces <span>&rarr;</span></a></li>
+            <li><a href="#earrings" data-route="shop" data-category="earrings" data-drawer-close>Earrings <span>&rarr;</span></a></li>
+            <li><a href="#rings" data-route="shop" data-category="rings" data-drawer-close>Rings &amp; Cuffs <span>&rarr;</span></a></li>
+            <li><a href="#our-story" data-route="our-story" data-drawer-close>Our Story <span>&rarr;</span></a></li>
+            <li><a href="#showroom" data-route="showroom" data-drawer-close>Showroom <span>&rarr;</span></a></li>
+            <li><a href="#contact" data-route="contact" data-drawer-close>Contact <span>&rarr;</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="KatyuriSearchDrawer" class="k-drawer k-drawer--top" aria-hidden="true">
+      <div class="k-drawer__backdrop"></div>
+      <div class="k-drawer__panel" role="dialog" aria-modal="true" aria-label="Search">
+        <div class="k-container" style="padding-block: 2rem;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;">
+            <span style="font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--k-ink-muted);">Search the House</span>
+            <button type="button" class="k-icon-btn" data-drawer-close aria-label="Close">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 6L6 18M6 6l12 12" /></svg>
+            </button>
+          </div>
+          <form id="PreviewSearchForm" style="display:flex;border-bottom:1px solid var(--k-ink);padding-bottom:0.6rem;gap:1rem;">
+            <input id="PreviewSearchInput" type="search" placeholder="Search necklaces, jhumkas, kada, pendant..." style="flex:1;border:none;background:transparent;font-family:var(--k-font-serif);font-size:1.65rem;color:var(--k-ink);outline:none;">
+            <button type="submit" class="k-micro-link k-micro-link--plain" style="background:none;border:none;">Search &rarr;</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div id="KatyuriCartDrawer" class="k-drawer k-drawer--right" aria-hidden="true">
+      <div class="k-drawer__backdrop"></div>
+      <div class="k-drawer__panel" role="dialog" aria-modal="true" aria-label="Your Bag">
+        <div class="k-drawer__head">
+          <h2 class="k-drawer__title">Your Bag</h2>
+          <button type="button" class="k-icon-btn" data-drawer-close aria-label="Close">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 6L6 18M6 6l12 12" /></svg>
+          </button>
+        </div>
+        <div id="PreviewCartBody" class="k-drawer__body"></div>
+        <div id="PreviewCartFoot" class="k-drawer__foot"></div>
+      </div>
+    </div>
+
+    <div id="PreviewToast" class="k-toast" role="status" aria-live="polite"></div>
+
+    <script src="assets/theme.js"></script>
+    <script src="preview.js"></script>
+  </body>
+</html>

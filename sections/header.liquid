@@ -1,0 +1,156 @@
+<header class="k-header-wrapper {% if section.settings.enable_sticky %}is-sticky{% endif %}">
+  <div class="k-container k-header">
+    <div class="k-header__left">
+      <button
+        type="button"
+        class="k-icon-btn k-mobile-toggle"
+        data-drawer-open="KatyuriMobileMenu"
+        aria-label="{{ 'general.accessibility.menu' | t }}"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+          <path d="M3 6h18M3 12h18M3 18h18" />
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        class="k-icon-btn"
+        data-drawer-open="KatyuriSearchDrawer"
+        aria-label="{{ 'general.accessibility.search' | t }}"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20l-3.5-3.5" />
+        </svg>
+      </button>
+
+      <nav aria-label="Primary left navigation">
+        <ul class="k-header__nav">
+          {%- if section.settings.left_menu != blank and linklists[section.settings.left_menu].links.size > 0 -%}
+            {%- for link in linklists[section.settings.left_menu].links -%}
+              <li>
+                <a href="{{ link.url }}" class="k-header__link {% if link.active %}is-active{% endif %}">
+                  {{ link.title }}
+                </a>
+              </li>
+            {%- endfor -%}
+          {%- else -%}
+            <li><a href="{{ routes.all_products_collection_url }}" class="k-header__link">New Arrivals</a></li>
+            <li><a href="/collections/necklaces" class="k-header__link">Necklaces</a></li>
+            <li><a href="/collections/earrings" class="k-header__link">Earrings</a></li>
+          {%- endif -%}
+        </ul>
+      </nav>
+    </div>
+
+    <a href="{{ routes.root_url }}" class="k-header__logo" aria-label="{{ shop.name }}">
+      {%- if settings.logo != blank -%}
+        <img
+          src="{{ settings.logo | image_url: width: 400 }}"
+          alt="{{ shop.name }}"
+          style="width: {{ settings.logo_width }}px; height: auto;"
+        >
+      {%- else -%}
+        <span class="k-header__wordmark">{{ section.settings.brand_wordmark | default: 'KATYURI' }}</span>
+      {%- endif -%}
+    </a>
+
+    <div class="k-header__right">
+      <nav aria-label="Primary right navigation">
+        <ul class="k-header__nav">
+          {%- if section.settings.right_menu != blank and linklists[section.settings.right_menu].links.size > 0 -%}
+            {%- for link in linklists[section.settings.right_menu].links -%}
+              <li>
+                <a href="{{ link.url }}" class="k-header__link {% if link.active %}is-active{% endif %}">
+                  {{ link.title }}
+                </a>
+              </li>
+            {%- endfor -%}
+          {%- else -%}
+            <li><a href="/collections/rings" class="k-header__link">Rings &amp; Cuffs</a></li>
+            <li><a href="/pages/our-story" class="k-header__link">The House</a></li>
+          {%- endif -%}
+        </ul>
+      </nav>
+
+      <div class="k-header__icons">
+        {%- if shop.customer_accounts_enabled -%}
+          <a href="{{ routes.account_url }}" class="k-icon-btn" aria-label="{{ 'general.accessibility.account' | t }}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5" />
+            </svg>
+          </a>
+        {%- endif -%}
+
+        <a
+          href="{{ routes.cart_url }}"
+          class="k-icon-btn"
+          {% if settings.enable_cart_drawer %}data-drawer-open="KatyuriCartDrawer"{% endif %}
+          aria-label="{{ 'general.accessibility.cart' | t }}"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+            <path d="M6 7h12l1 13H5L6 7z" />
+            <path d="M9 7V5a3 3 0 0 1 6 0v2" />
+          </svg>
+          <span class="k-cart-badge" data-cart-count data-count="{{ cart.item_count }}">{{ cart.item_count }}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div id="KatyuriMobileMenu" class="k-drawer k-drawer--left" aria-hidden="true">
+  <div class="k-drawer__backdrop"></div>
+  <div class="k-drawer__panel" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+    <div class="k-drawer__head">
+      <h2 class="k-drawer__title">{{ section.settings.brand_wordmark | default: 'KATYURI' }}</h2>
+      <button type="button" class="k-icon-btn" data-drawer-close aria-label="{{ 'general.accessibility.close' | t }}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div class="k-drawer__body">
+      <ul class="k-mobile-nav-list">
+        <li><a href="{{ routes.all_products_collection_url }}">New Arrivals <span>&rarr;</span></a></li>
+        <li><a href="/collections/necklaces">Necklaces <span>&rarr;</span></a></li>
+        <li><a href="/collections/earrings">Earrings <span>&rarr;</span></a></li>
+        <li><a href="/collections/rings">Rings &amp; Cuffs <span>&rarr;</span></a></li>
+        <li><a href="/pages/our-story">Our Story <span>&rarr;</span></a></li>
+        <li><a href="/pages/showroom">Showroom <span>&rarr;</span></a></li>
+        <li><a href="/pages/contact">Contact <span>&rarr;</span></a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "text",
+      "id": "brand_wordmark",
+      "label": "Center Wordmark",
+      "default": "KATYURI"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sticky",
+      "label": "Sticky header on scroll",
+      "default": true
+    },
+    {
+      "type": "link_list",
+      "id": "left_menu",
+      "label": "Left navigation menu"
+    },
+    {
+      "type": "link_list",
+      "id": "right_menu",
+      "label": "Right navigation menu"
+    }
+  ]
+}
+{% endschema %}

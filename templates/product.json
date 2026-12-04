@@ -1,0 +1,19 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {}
+    },
+    "curated": {
+      "type": "curated-products",
+      "settings": {
+        "heading": "CURATED FOR YOU",
+        "products_to_show": 4
+      }
+    }
+  },
+  "order": [
+    "main",
+    "curated"
+  ]
+}

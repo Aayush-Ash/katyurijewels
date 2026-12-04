@@ -1,0 +1,81 @@
+<section class="k-split-story">
+  <div class="k-split-story__media" data-reveal="fade">
+    {%- if section.settings.image != blank -%}
+      {{
+        section.settings.image
+        | image_url: width: 1400
+        | image_tag:
+          loading: 'lazy',
+          widths: '540, 760, 1100, 1400',
+          sizes: '(max-width: 860px) 100vw, 52vw',
+          alt: section.settings.image.alt | default: section.settings.heading | escape
+      }}
+    {%- else -%}
+      <img
+        src="{{ 'story-beyond-ordinary.jpg' | asset_url }}"
+        alt="{{ section.settings.heading | strip_html | escape }}"
+        loading="lazy"
+      >
+    {%- endif -%}
+  </div>
+
+  <div class="k-split-story__body">
+    <div class="k-split-story__inner" data-reveal data-reveal-delay="120">
+      <p class="k-split-story__eyebrow">{{ section.settings.eyebrow | default: 'HERITAGE · SHRI GANESH JEWELLERS' }}</p>
+      <h2 class="k-split-story__heading">{{ section.settings.heading | newline_to_br }}</h2>
+      <p class="k-split-story__copy">{{ section.settings.body }}</p>
+      {%- if section.settings.cta_label != blank -%}
+        <a href="{{ section.settings.cta_link | default: '/pages/our-story' }}" class="k-micro-link k-micro-link--plain">
+          {{ section.settings.cta_label }} <span aria-hidden="true">&rarr;</span>
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Split Editorial Story",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Left editorial photograph"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "HERITAGE · SHRI GANESH JEWELLERS"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Beyond\nthe ordinary."
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Editorial copy",
+      "default": "At Katyuri, we celebrate more than fine silver — rooted in the royal lineage of Kumaon and the serene hills of Ranikhet, each heirloom piece is crafted with quiet strength and enduring grace."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Link label",
+      "default": "OUR STORY"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Link URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Split Editorial Story"
+    }
+  ]
+}
+{% endschema %}

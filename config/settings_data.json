@@ -1,0 +1,51 @@
+{
+  "current": {
+    "color_background": "#EDE6DC",
+    "color_surface_soft": "#F3EDE5",
+    "color_card_studio": "#CFC3B5",
+    "color_ink": "#221C18",
+    "color_ink_muted": "#5E544C",
+    "color_border": "#D3C8BA",
+    "color_dark_surface": "#1F1A17",
+    "color_dark_ink": "#F3EDE5",
+    "heading_font_family": "Cormorant Garamond",
+    "body_font_family": "Plus Jakarta Sans",
+    "type_base_size": 15,
+    "enable_cart_drawer": true,
+    "free_shipping_threshold_text": "Complimentary insured shipping across India on all heirloom orders.",
+    "social_instagram_link": "https://instagram.com",
+    "social_pinterest_link": "https://pinterest.com",
+    "social_youtube_link": "https://youtube.com",
+    "social_whatsapp_link": "https://wa.me/",
+    "sections": {
+      "announcement-bar": {
+        "type": "announcement-bar",
+        "settings": {
+          "left_text": "Timeless Elegance. Rooted in Kumaon.",
+          "right_text": "Complimentary Shipping Across India",
+          "show_sparkle": true
+        }
+      },
+      "header": {
+        "type": "header",
+        "settings": {
+          "brand_wordmark": "KATYURI",
+          "enable_sticky": true,
+          "left_menu": "main-menu-left",
+          "right_menu": "main-menu-right"
+        }
+      },
+      "footer": {
+        "type": "footer",
+        "settings": {
+          "brand_wordmark": "KATYURI",
+          "brand_tagline": "FINE SILVER JEWELLERY",
+          "newsletter_heading": "Join our kingdom",
+          "newsletter_placeholder": "Your email address",
+          "copyright_text": "© 2026 Katyuri Fine Silver Jewellery. All rights reserved."
+        }
+      }
+    },
+    "content_for_index": []
+  }
+}

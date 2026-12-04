@@ -1,0 +1,179 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Katyuri Heritage Editorial",
+    "theme_version": "2.0.0",
+    "theme_author": "Katyuri House of Silver",
+    "theme_documentation_url": "https://katyurijewels.com",
+    "theme_support_url": "https://katyurijewels.com/pages/contact"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Brand Surfaces & Typography"
+      },
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "Primary Ivory Background",
+        "default": "#EDE6DC"
+      },
+      {
+        "type": "color",
+        "id": "color_surface_soft",
+        "label": "Secondary Warm Alabaster",
+        "default": "#F3EDE5"
+      },
+      {
+        "type": "color",
+        "id": "color_card_studio",
+        "label": "Studio Product Card Backdrop",
+        "default": "#CFC3B5"
+      },
+      {
+        "type": "color",
+        "id": "color_ink",
+        "label": "Primary Espresso Ink",
+        "default": "#221C18"
+      },
+      {
+        "type": "color",
+        "id": "color_ink_muted",
+        "label": "Muted Taupe Ink",
+        "default": "#5E544C"
+      },
+      {
+        "type": "color",
+        "id": "color_border",
+        "label": "Editorial Hairline Border",
+        "default": "#D3C8BA"
+      },
+      {
+        "type": "header",
+        "content": "Dark Accent Bands (Announcement & Legal Bar)"
+      },
+      {
+        "type": "color",
+        "id": "color_dark_surface",
+        "label": "Deep Espresso Surface",
+        "default": "#1F1A17"
+      },
+      {
+        "type": "color",
+        "id": "color_dark_ink",
+        "label": "Cream Ink on Dark",
+        "default": "#F3EDE5"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "select",
+        "id": "heading_font_family",
+        "label": "Editorial Display Serif",
+        "options": [
+          { "value": "Cormorant Garamond", "label": "Cormorant Garamond (Recommended)" },
+          { "value": "Playfair Display", "label": "Playfair Display" },
+          { "value": "Libre Baskerville", "label": "Libre Baskerville" }
+        ],
+        "default": "Cormorant Garamond"
+      },
+      {
+        "type": "select",
+        "id": "body_font_family",
+        "label": "UI & Body Sans-Serif",
+        "options": [
+          { "value": "Plus Jakarta Sans", "label": "Plus Jakarta Sans (Recommended)" },
+          { "value": "Inter", "label": "Inter" },
+          { "value": "DM Sans", "label": "DM Sans" }
+        ],
+        "default": "Plus Jakarta Sans"
+      },
+      {
+        "type": "range",
+        "id": "type_base_size",
+        "min": 13,
+        "max": 17,
+        "step": 1,
+        "unit": "px",
+        "label": "Base body size",
+        "default": 15
+      }
+    ]
+  },
+  {
+    "name": "Brand & Logo",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Header Logo Image (Optional — defaults to KATYURI serif wordmark)"
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "min": 80,
+        "max": 240,
+        "step": 5,
+        "unit": "px",
+        "label": "Logo image width",
+        "default": 140
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      }
+    ]
+  },
+  {
+    "name": "Cart & Quick Actions",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_cart_drawer",
+        "label": "Enable slide-over bag drawer",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "free_shipping_threshold_text",
+        "label": "Complimentary shipping note in bag drawer",
+        "default": "Complimentary insured shipping across India on all heirloom orders."
+      }
+    ]
+  },
+  {
+    "name": "Social Media",
+    "settings": [
+      {
+        "type": "text",
+        "id": "social_instagram_link",
+        "label": "Instagram URL",
+        "default": "https://instagram.com"
+      },
+      {
+        "type": "text",
+        "id": "social_pinterest_link",
+        "label": "Pinterest URL",
+        "default": "https://pinterest.com"
+      },
+      {
+        "type": "text",
+        "id": "social_youtube_link",
+        "label": "YouTube URL",
+        "default": "https://youtube.com"
+      },
+      {
+        "type": "text",
+        "id": "social_whatsapp_link",
+        "label": "WhatsApp Concierge URL",
+        "default": "https://wa.me/"
+      }
+    ]
+  }
+]

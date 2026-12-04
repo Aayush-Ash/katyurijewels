@@ -1,0 +1,19 @@
+{
+  "type": "footer",
+  "name": "Footer Group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "brand_wordmark": "KATYURI",
+        "brand_tagline": "FINE SILVER JEWELLERY",
+        "newsletter_heading": "Join our kingdom",
+        "newsletter_placeholder": "Your email address",
+        "copyright_text": "© 2026 Katyuri Fine Silver Jewellery. All rights reserved."
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

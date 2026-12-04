@@ -1,0 +1,25 @@
+{
+  "type": "header",
+  "name": "Header Group",
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "settings": {
+        "left_text": "Timeless Elegance. Rooted in Kumaon.",
+        "show_sparkle": true,
+        "right_text": "Complimentary Shipping Across India"
+      }
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "brand_wordmark": "KATYURI",
+        "enable_sticky": true
+      }
+    }
+  },
+  "order": [
+    "announcement-bar",
+    "header"
+  ]
+}

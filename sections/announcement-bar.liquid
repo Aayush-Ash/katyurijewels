@@ -1,0 +1,39 @@
+<div class="k-announcement" role="region" aria-label="{{ 'sections.header.announcement' | t }}">
+  <div class="k-container k-announcement__inner">
+    {%- if section.settings.left_text != blank -%}
+      <span>{{ section.settings.left_text }}</span>
+    {%- endif -%}
+    {%- if section.settings.show_sparkle and section.settings.left_text != blank and section.settings.right_text != blank -%}
+      <span class="k-announcement__sparkle" aria-hidden="true">&#10022;</span>
+    {%- endif -%}
+    {%- if section.settings.right_text != blank -%}
+      <span>{{ section.settings.right_text }}</span>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "settings": [
+    {
+      "type": "text",
+      "id": "left_text",
+      "label": "Left announcement text",
+      "default": "Timeless Elegance. Rooted in Kumaon."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sparkle",
+      "label": "Show sparkle separator (✦)",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "right_text",
+      "label": "Right announcement text",
+      "default": "Complimentary Shipping Across India"
+    }
+  ]
+}
+{% endschema %}

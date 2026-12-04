@@ -1,0 +1,17 @@
+<section class="k-page-hero">
+  <div class="k-container">
+    <h1 class="k-page-title">{{ page.title }}</h1>
+  </div>
+</section>
+<section class="k-container" style="padding-block:3.5rem;max-width:780px;">
+  <div class="rte" style="color:var(--k-ink-muted);line-height:1.8;">
+    {{ page.content }}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Default Page",
+  "settings": []
+}
+{% endschema %}

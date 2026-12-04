@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page-showroom",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

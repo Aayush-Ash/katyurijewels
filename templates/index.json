@@ -1,0 +1,77 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-editorial",
+      "settings": {
+        "eyebrow": "THE HOUSE OF KATYURI · EST. RANIKHET",
+        "heading": "A LEGACY,\nREIMAGINED.",
+        "subheading": "Where Kumaon heritage meets the modern world.",
+        "cta_label": "DISCOVER THE COLLECTION",
+        "cta_link": "/collections/all"
+      }
+    },
+    "marquee": {
+      "type": "atelier-marquee",
+      "settings": {}
+    },
+    "split-story": {
+      "type": "split-story",
+      "settings": {
+        "eyebrow": "HERITAGE · SHRI GANESH JEWELLERS",
+        "heading": "Beyond\nthe ordinary.",
+        "body": "At Katyuri, we celebrate more than fine silver — rooted in the royal lineage of Kumaon and the serene hills of Ranikhet, each heirloom piece is crafted with quiet strength and enduring grace.",
+        "cta_label": "OUR STORY",
+        "cta_link": "/pages/our-story"
+      }
+    },
+    "editorial-pillars": {
+      "type": "editorial-pillars",
+      "blocks": {
+        "pillar-1": {
+          "type": "pillar",
+          "settings": {
+            "title": "THE ART\nOF SILVER",
+            "cta_label": "DISCOVER",
+            "link": "/collections/necklaces"
+          }
+        },
+        "pillar-2": {
+          "type": "pillar",
+          "settings": {
+            "title": "OBJECTS\nOF DESIRE",
+            "cta_label": "EXPLORE",
+            "link": "/collections/earrings"
+          }
+        },
+        "pillar-3": {
+          "type": "pillar",
+          "settings": {
+            "title": "CRAFTED\nIN KUMAON",
+            "cta_label": "EXPLORE",
+            "link": "/pages/showroom"
+          }
+        }
+      },
+      "block_order": [
+        "pillar-1",
+        "pillar-2",
+        "pillar-3"
+      ],
+      "settings": {}
+    },
+    "curated-products": {
+      "type": "curated-products",
+      "settings": {
+        "heading": "CURATED FOR YOU",
+        "products_to_show": 4
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "marquee",
+    "split-story",
+    "editorial-pillars",
+    "curated-products"
+  ]
+}

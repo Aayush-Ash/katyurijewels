@@ -1,0 +1,37 @@
+<section class="k-page-hero">
+  <div class="k-container">
+    <p class="k-page-eyebrow">PRIVATE APPOINTMENTS &middot; RANIKHET</p>
+    <h1 class="k-page-title">{{ page.title | default: 'The Ranikhet Showroom' }}</h1>
+    <p class="k-page-lead">
+      Visit our heritage house in the hills of Kumaon to experience bespoke bridal trousseaus, heirloom silver restorations, and private viewings.
+    </p>
+  </div>
+</section>
+
+<section class="k-container k-contact-grid">
+  <div>
+    <h2 class="k-serif" style="font-size:2rem;margin:0 0 1.25rem;">Shri Ganesh Jewellers &mdash; House of Katyuri</h2>
+    <p style="color:var(--k-ink-muted);line-height:1.75;margin:0 0 1.5rem;">
+      Nestled in the pine-scented quiet of Ranikhet, Uttarakhand, our flagship salon welcomes collectors and brides by appointment and walk-in daily.
+    </p>
+    <div class="k-pdp__specs">
+      <div class="k-pdp__spec-row"><span>Location</span><span>Ranikhet, Almora District, Uttarakhand</span></div>
+      <div class="k-pdp__spec-row"><span>Hours</span><span>Monday &ndash; Saturday &middot; 10:30 AM &ndash; 7:30 PM</span></div>
+      <div class="k-pdp__spec-row"><span>Services</span><span>Bridal Consultations &amp; Bespoke Silverwork</span></div>
+    </div>
+    <div style="margin-top:2rem;">
+      <a href="/pages/contact" class="k-micro-link">BOOK A PRIVATE VIEWING <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+
+  <div style="background:var(--k-card-studio);overflow:hidden;aspect-ratio:4/3;">
+    <img src="{{ 'pillar-crafted-in-kumaon.jpg' | asset_url }}" alt="Katyuri Showroom Salon" style="width:100%;height:100%;object-fit:cover;">
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Page — Showroom",
+  "settings": []
+}
+{% endschema %}

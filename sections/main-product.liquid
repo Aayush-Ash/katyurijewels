@@ -1,0 +1,102 @@
+<section class="k-container k-pdp">
+  <div class="k-pdp__grid">
+    <div class="k-pdp__gallery">
+      <div class="k-pdp__main-img">
+        {%- if product.featured_media != blank -%}
+          <img
+            id="KatyuriPdpMainImg"
+            src="{{ product.featured_media | image_url: width: 1200 }}"
+            alt="{{ product.featured_media.alt | default: product.title | escape }}"
+          >
+        {%- else -%}
+          <img id="KatyuriPdpMainImg" src="{{ 'product-ranikhet-choker.jpg' | asset_url }}" alt="{{ product.title | escape }}">
+        {%- endif -%}
+      </div>
+
+      {%- if product.media.size > 1 -%}
+        <div class="k-pdp__thumbs">
+          {%- for media in product.media limit: 4 -%}
+            <button
+              type="button"
+              class="k-pdp__thumb {% if forloop.first %}is-active{% endif %}"
+              data-pdp-thumb
+              data-src="{{ media | image_url: width: 1200 }}"
+              aria-label="View image {{ forloop.index }}"
+            >
+              <img src="{{ media | image_url: width: 300 }}" alt="{{ media.alt | default: product.title | escape }}">
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="k-pdp__info">
+      <p class="k-page-eyebrow">{{ product.vendor | default: 'KATYURI FINE SILVER' }}</p>
+      <h1 class="k-pdp__title">{{ product.title }}</h1>
+      <div class="k-pdp__price">{{ product.selected_or_first_available_variant.price | money }}</div>
+
+      <div class="k-pdp__desc">
+        {{ product.description }}
+      </div>
+
+      {%- form 'product', product -%}
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+
+        {%- unless product.has_only_default_variant -%}
+          <div class="k-form-field">
+            <label for="ProductVariantSelect">Select Variant</label>
+            <select
+              id="ProductVariantSelect"
+              name="id"
+              style="width:100%;padding:0.85rem 1rem;border:1px solid var(--k-border);background:var(--k-surface-soft);color:var(--k-ink);"
+            >
+              {%- for variant in product.variants -%}
+                <option
+                  value="{{ variant.id }}"
+                  {% if variant == product.selected_or_first_available_variant %}selected{% endif %}
+                  {% unless variant.available %}disabled{% endunless %}
+                >
+                  {{ variant.title }} &mdash; {{ variant.price | money }}
+                </option>
+              {%- endfor -%}
+            </select>
+          </div>
+        {%- endunless -%}
+
+        <button
+          type="submit"
+          class="k-btn-primary"
+          {% unless product.selected_or_first_available_variant.available %}disabled{% endunless %}
+        >
+          {%- if product.selected_or_first_available_variant.available -%}
+            {{ 'sections.product.add_to_cart' | t }}
+          {%- else -%}
+            {{ 'sections.product.sold_out' | t }}
+          {%- endif -%}
+        </button>
+      {%- endform -%}
+
+      <div class="k-pdp__specs">
+        <div class="k-pdp__spec-row">
+          <span>Purity</span>
+          <span>{{ 'sections.product.hallmark' | t }}</span>
+        </div>
+        <div class="k-pdp__spec-row">
+          <span>Provenance</span>
+          <span>{{ 'sections.product.craft_note' | t }}</span>
+        </div>
+        <div class="k-pdp__spec-row">
+          <span>Delivery</span>
+          <span>{{ 'sections.product.shipping_note' | t }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product Detail",
+  "settings": []
+}
+{% endschema %}

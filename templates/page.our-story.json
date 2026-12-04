@@ -1,0 +1,56 @@
+{
+  "sections": {
+    "story": {
+      "type": "main-page-story",
+      "settings": {}
+    },
+    "philosophy": {
+      "type": "philosophy-pillars",
+      "blocks": {
+        "p1": {
+          "type": "pillar",
+          "settings": {
+            "title": "Rooted Heritage",
+            "description": "Inspired by Kumaon's royal lineage and centuries-old Himalayan silverwork."
+          }
+        },
+        "p2": {
+          "type": "pillar",
+          "settings": {
+            "title": "Timeless Beauty",
+            "description": "Restrained silhouettes designed to outlive seasons and fleeting trends."
+          }
+        },
+        "p3": {
+          "type": "pillar",
+          "settings": {
+            "title": "Crafted With Intent",
+            "description": "Hand-finished in 925 hallmarked fine silver by Shri Ganesh Jewellers."
+          }
+        },
+        "p4": {
+          "type": "pillar",
+          "settings": {
+            "title": "Meaningful Luxury",
+            "description": "Every jewel carries a story of quiet strength and feminine legacy."
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ],
+      "settings": {
+        "eyebrow": "OUR PHILOSOPHY",
+        "heading": "Jewellery that echoes Himalayan traditions",
+        "description": "Rooted in the timeless heritage of the Katyuris and the serene landscape of Ranikhet, each piece is a tribute to Uttarakhand's rich culture, crafted with purpose and a spirit that endures."
+      }
+    }
+  },
+  "order": [
+    "story",
+    "philosophy"
+  ]
+}
