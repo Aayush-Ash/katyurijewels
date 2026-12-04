@@ -1,62 +1,189 @@
-<section class="k-hero">
-  <div class="k-hero__media">
-    {%- if section.settings.image != blank -%}
-      {{
-        section.settings.image
-        | image_url: width: 2200
-        | image_tag:
-          loading: 'eager',
-          fetchpriority: 'high',
-          widths: '750, 1100, 1500, 2200',
-          sizes: '100vw',
-          alt: section.settings.image.alt | default: section.settings.heading | escape
-      }}
-    {%- else -%}
-      <img
-        src="{{ 'hero-kumaon-legacy.jpg' | asset_url }}"
-        alt="{{ section.settings.heading | strip_html | escape }}"
-        loading="eager"
-      >
-    {%- endif -%}
-  </div>
+{%- if section.settings.use_video -%}
+  <section class="k-cinema" data-cinema-stage aria-label="Katyuri Campaign Film">
+    <div class="k-cinema__sticky">
+      {%- if section.settings.video != blank -%}
+        {{
+          section.settings.video
+          | video_tag:
+            class: 'k-cinema__video',
+            muted: true,
+            playsinline: true,
+            controls: false,
+            preload: 'auto',
+            image_size: '1600x'
+        }}
+      {%- else -%}
+        <video
+          class="k-cinema__video"
+          muted
+          playsinline
+          preload="auto"
+          poster="{{ 'hero-kumaon-legacy.jpg' | asset_url }}"
+          aria-label="{{ section.settings.heading | strip_html | escape }}"
+        >
+          <source src="{{ 'hero-bg.mp4' | asset_url }}" type="video/mp4">
+        </video>
+      {%- endif -%}
 
-  <div class="k-hero__scrim" aria-hidden="true"></div>
+      <div class="k-cinema__scrim" aria-hidden="true"></div>
+      <div class="k-cinema__frame" aria-hidden="true"></div>
 
-  <div class="k-hero__content">
-    <div class="k-container">
-      <div class="k-hero__inner">
-        {%- if section.settings.eyebrow != blank -%}
-          <p class="k-hero__eyebrow">{{ section.settings.eyebrow }}</p>
-        {%- endif -%}
-        <h1 class="k-hero__title">{{ section.settings.heading | newline_to_br }}</h1>
-        {%- if section.settings.subheading != blank -%}
-          <p class="k-hero__subtitle">{{ section.settings.subheading }}</p>
-        {%- endif -%}
-        {%- if section.settings.cta_label != blank -%}
-          <div class="k-hero__cta-wrap">
-            <a href="{{ section.settings.cta_link | default: routes.all_products_collection_url }}" class="k-micro-link">
-              {{ section.settings.cta_label }} <span aria-hidden="true">&rarr;</span>
-            </a>
+      <div class="k-cinema__stage">
+        <!-- Chapter 1 (0.0s - 3.2s): Golden Silk Title Card -->
+        <div class="k-cinema__chapter k-cinema__chapter--bottom-center" data-start="0.00" data-end="0.13">
+          <div class="k-cinema__card">
+            <p class="k-cinema__eyebrow" style="margin-bottom:0.4rem;">THE HOUSE OF KATYURI &middot; EST. RANIKHET</p>
+            <p class="k-cinema__sub" style="font-size:0.95rem;">Scroll gently to unveil the heritage film</p>
           </div>
-        {%- endif -%}
+        </div>
+
+        <!-- Chapter 2 (3.2s - 6.7s): Bridal Portrait in Sunlit Arches -->
+        <div class="k-cinema__chapter k-cinema__chapter--left" data-start="0.13" data-end="0.27">
+          <div class="k-cinema__card">
+            <p class="k-cinema__eyebrow">CHAPTER I &middot; HERITAGE</p>
+            <h1 class="k-cinema__title">{{ section.settings.heading | newline_to_br }}</h1>
+            <p class="k-cinema__sub">{{ section.settings.subheading }}</p>
+          </div>
+        </div>
+
+        <!-- Chapter 3 (6.7s - 10.0s): Macro Filigree Choker on Dark Silk -->
+        <div class="k-cinema__chapter k-cinema__chapter--bottom-right" data-start="0.27" data-end="0.40">
+          <div class="k-cinema__card">
+            <p class="k-cinema__eyebrow">CHAPTER II &middot; THE CRAFT</p>
+            <h2 class="k-cinema__title">THE ART<br>OF FINE SILVER.</h2>
+            <p class="k-cinema__sub">Hand-chased 925 sterling silver &amp; uncut polki filigree.</p>
+          </div>
+        </div>
+
+        <!-- Chapter 4 (10.0s - 13.5s): Jhumkas & Nath on Obsidian Mirror -->
+        <div class="k-cinema__chapter k-cinema__chapter--bottom-left" data-start="0.40" data-end="0.54">
+          <div class="k-cinema__card">
+            <p class="k-cinema__eyebrow">CHAPTER III &middot; ORNAMENT</p>
+            <h2 class="k-cinema__title">OBJECTS<br>OF DESIRE.</h2>
+            <p class="k-cinema__sub">Sculpted chandbalis, jhumkas &amp; heirloom bridal forms.</p>
+          </div>
+        </div>
+
+        <!-- Chapter 5 (13.5s - 16.7s): The Finesse Halo Solitaire Ring -->
+        <div class="k-cinema__chapter k-cinema__chapter--bottom-left" data-start="0.54" data-end="0.67">
+          <div class="k-cinema__card">
+            <p class="k-cinema__eyebrow">CHAPTER IV &middot; THE FINESSE</p>
+            <h2 class="k-cinema__title">CRAFTED<br>WITH INTENT.</h2>
+            <p class="k-cinema__sub">Every facet balanced in quiet permanence.</p>
+          </div>
+        </div>
+
+        <!-- Chapter 6 (16.7s - 21.5s): Golden Arch Bridal Silhouette -->
+        <div class="k-cinema__chapter k-cinema__chapter--left" data-start="0.67" data-end="0.86">
+          <div class="k-cinema__card">
+            <p class="k-cinema__eyebrow">CHAPTER V &middot; RANIKHET</p>
+            <h2 class="k-cinema__title">MADE FOR<br>TODAY.</h2>
+            <p class="k-cinema__sub">Quiet strength, carried from the hills of Uttarakhand.</p>
+          </div>
+        </div>
+
+        <!-- Chapter 7 (21.5s - 25.0s): Luxury Redefined Finale & CTAs -->
+        <div class="k-cinema__chapter k-cinema__chapter--bottom-center" data-start="0.86" data-end="1.00" data-hold-end data-interactive>
+          <div class="k-cinema__card">
+            <div class="k-cinema__ctas">
+              <a href="{{ section.settings.cta_link | default: routes.all_products_collection_url }}" class="k-micro-link">
+                {{ section.settings.cta_label | default: 'DISCOVER THE COLLECTION' }} <span aria-hidden="true">&rarr;</span>
+              </a>
+              <a href="/pages/our-story" class="k-micro-link k-micro-link--plain">
+                OUR STORY <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right-edge chapter scrub timeline -->
+      <nav class="k-cinema__rail" aria-label="Film Chapters">
+        <button type="button" class="k-cinema__dot-btn is-active" data-seek="0.04" aria-label="Chapter 1">01</button>
+        <button type="button" class="k-cinema__dot-btn" data-seek="0.20" aria-label="Chapter 2">02</button>
+        <button type="button" class="k-cinema__dot-btn" data-seek="0.33" aria-label="Chapter 3">03</button>
+        <button type="button" class="k-cinema__dot-btn" data-seek="0.47" aria-label="Chapter 4">04</button>
+        <button type="button" class="k-cinema__dot-btn" data-seek="0.60" aria-label="Chapter 5">05</button>
+        <button type="button" class="k-cinema__dot-btn" data-seek="0.78" aria-label="Chapter 6">06</button>
+        <button type="button" class="k-cinema__dot-btn" data-seek="0.95" aria-label="Chapter 7">07</button>
+      </nav>
+
+      <div class="k-cinema__hud">
+        <span data-cinema-counter>CHAPTER 01 / 07</span>
+        <a href="#AfterCinema" class="k-cinema__skip" data-cinema-skip>SKIP FILM &darr;</a>
+      </div>
+
+      <div class="k-cinema__progress" aria-hidden="true">
+        <div class="k-cinema__progress-fill"></div>
       </div>
     </div>
-  </div>
-
-  <div class="k-hero__scroll-cue" aria-hidden="true">
-    <span>SCROLL</span>
-    <span class="k-hero__scroll-line"></span>
-  </div>
-</section>
+  </section>
+  <div id="AfterCinema"></div>
+{%- else -%}
+  <section class="k-hero">
+    <div class="k-hero__media">
+      {%- if section.settings.image != blank -%}
+        {{
+          section.settings.image
+          | image_url: width: 2200
+          | image_tag:
+            loading: 'eager',
+            fetchpriority: 'high',
+            widths: '750, 1100, 1500, 2200',
+            sizes: '100vw',
+            alt: section.settings.image.alt | default: section.settings.heading | escape
+        }}
+      {%- else -%}
+        <img
+          src="{{ 'hero-kumaon-legacy.jpg' | asset_url }}"
+          alt="{{ section.settings.heading | strip_html | escape }}"
+          loading="eager"
+        >
+      {%- endif -%}
+    </div>
+    <div class="k-hero__scrim" aria-hidden="true"></div>
+    <div class="k-hero__content">
+      <div class="k-container">
+        <div class="k-hero__inner">
+          {%- if section.settings.eyebrow != blank -%}
+            <p class="k-hero__eyebrow">{{ section.settings.eyebrow }}</p>
+          {%- endif -%}
+          <h1 class="k-hero__title">{{ section.settings.heading | newline_to_br }}</h1>
+          {%- if section.settings.subheading != blank -%}
+            <p class="k-hero__subtitle">{{ section.settings.subheading }}</p>
+          {%- endif -%}
+          {%- if section.settings.cta_label != blank -%}
+            <div class="k-hero__cta-wrap">
+              <a href="{{ section.settings.cta_link | default: routes.all_products_collection_url }}" class="k-micro-link">
+                {{ section.settings.cta_label }} <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </section>
+{%- endif -%}
 
 {% schema %}
 {
   "name": "Hero Editorial",
   "settings": [
     {
+      "type": "checkbox",
+      "id": "use_video",
+      "label": "Enable scroll-triggered cinematic video",
+      "default": true
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Hero video (optional — defaults to bundled Katyuri film)"
+    },
+    {
       "type": "image_picker",
       "id": "image",
-      "label": "Hero editorial photograph"
+      "label": "Fallback hero photograph (when video is disabled)"
     },
     {
       "type": "text",

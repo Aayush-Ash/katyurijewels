@@ -1,7 +1,7 @@
 /* ==========================================================================
-   KATYURI HERITAGE EDITORIAL — LUXURY CHOREOGRAPHY & STOREFRONT SCRIPT
-   Scroll reveals, hero parallax, header glass elevation, 3D pillar tilt,
-   ambient luxury cursor ring, drawers, & Shopify AJAX bag.
+   KATYURI HERITAGE EDITORIAL — LUXURY CHOREOGRAPHY & SCROLL CINEMA SCRIPT
+   Scroll-scrubbed hero video (Blob RAM cache + seeked-safe RAF loop),
+   timed editorial chapters, scroll reveals, 3D tilt, cursor ring & bag.
    ========================================================================== */
 
 (function () {
@@ -9,15 +9,260 @@
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ------------------------------------------------------------------------
-     1. HEADER SCROLL GLASS ELEVATION & HERO PARALLAX
+     1. CINEMATIC SCROLL-SCRUBBED VIDEO + TIMED TEXT CHAPTERS
+     ------------------------------------------------------------------------ */
+  const cinemaRoot = doc.querySelector('[data-cinema-stage]');
+  if (cinemaRoot) {
+    const video = cinemaRoot.querySelector('.k-cinema__video');
+    const chapters = Array.from(cinemaRoot.querySelectorAll('.k-cinema__chapter'));
+    const dots = Array.from(cinemaRoot.querySelectorAll('.k-cinema__dot-btn'));
+    const progressFill = cinemaRoot.querySelector('.k-cinema__progress-fill');
+    const hudCounter = cinemaRoot.querySelector('[data-cinema-counter]');
+    const skipBtn = cinemaRoot.querySelector('[data-cinema-skip]');
+
+    const INTRO_REST_TIME = 1.65; // Glowing "KATYURI · TIMELESS ELEGANCE" frame
+    let targetProgress = 0;
+    let smoothProgress = 0;
+    let videoDuration = 25;
+    let rafId = 0;
+    let introPlayed = false;
+
+    function computeScrollProgress() {
+      const rect = cinemaRoot.getBoundingClientRect();
+      const scrollable = cinemaRoot.offsetHeight - window.innerHeight;
+      if (scrollable <= 0) return 0;
+      return Math.max(0, Math.min(1, -rect.top / scrollable));
+    }
+
+    function getTargetVideoTime(p) {
+      const maxT = Math.max(2, videoDuration - 0.08);
+      if (p <= 0.005 && !introPlayed) return INTRO_REST_TIME;
+      return Math.min(maxT, INTRO_REST_TIME * (1 - Math.min(1, p / 0.12)) + p * maxT);
+    }
+
+    function updateChapters(p) {
+      let activeIdx = 0;
+
+      chapters.forEach((ch, idx) => {
+        const start = parseFloat(ch.getAttribute('data-start') || '0');
+        const end = parseFloat(ch.getAttribute('data-end') || '1');
+        const holdEnd = ch.hasAttribute('data-hold-end');
+
+        let opacity = 0;
+        let translateY = 26;
+        let scale = 0.985;
+
+        if (p >= start && (p <= end || (holdEnd && p >= end))) {
+          const span = Math.max(0.01, end - start);
+          const local = Math.min(1, (p - start) / span);
+          const fadeIn = Math.min(1, local / 0.22);
+          const fadeOut = holdEnd ? 1 : Math.min(1, (1 - local) / 0.22);
+          opacity = Math.min(fadeIn, fadeOut);
+          translateY = (1 - fadeIn) * 28 - (holdEnd ? 0 : (1 - fadeOut) * 16);
+          scale = 0.985 + fadeIn * 0.015;
+          activeIdx = idx;
+        }
+
+        if (opacity > 0.02) {
+          ch.classList.add('is-visible');
+          if (ch.hasAttribute('data-interactive') && opacity > 0.4) {
+            ch.classList.add('is-interactive');
+          } else {
+            ch.classList.remove('is-interactive');
+          }
+          ch.style.opacity = opacity.toFixed(3);
+          ch.style.transform = `translate3d(0, ${translateY.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
+        } else {
+          ch.classList.remove('is-visible', 'is-interactive');
+          ch.style.opacity = '0';
+        }
+      });
+
+      dots.forEach((d, idx) => {
+        d.classList.toggle('is-active', idx === activeIdx);
+      });
+
+      if (hudCounter) {
+        const num = String(activeIdx + 1).padStart(2, '0');
+        const total = String(chapters.length).padStart(2, '0');
+        hudCounter.textContent = `CHAPTER ${num} / ${total}`;
+      }
+    }
+
+    function tickCinema() {
+      rafId = 0;
+      targetProgress = computeScrollProgress();
+      smoothProgress += (targetProgress - smoothProgress) * 0.16;
+
+      if (Math.abs(targetProgress - smoothProgress) < 0.0005) {
+        smoothProgress = targetProgress;
+      }
+
+      if (progressFill) {
+        progressFill.style.transform = `scaleX(${smoothProgress.toFixed(4)})`;
+      }
+
+      let needsMoreFrames = Math.abs(targetProgress - smoothProgress) > 0.0005;
+
+      if (video && !prefersReducedMotion) {
+        const subtleScale = 1.02 + Math.sin(smoothProgress * Math.PI) * 0.025;
+        video.style.setProperty('--k-cinema-scale', subtleScale.toFixed(4));
+
+        const targetTime = getTargetVideoTime(smoothProgress);
+        const diff = Math.abs((video.currentTime || 0) - targetTime);
+
+        if (video.readyState >= 1) {
+          if (diff > 0.03) {
+            if (!video.seeking) {
+              try {
+                video.currentTime = targetTime;
+              } catch (_) {}
+            }
+            needsMoreFrames = true;
+          }
+        } else {
+          needsMoreFrames = true;
+        }
+      }
+
+      updateChapters(smoothProgress);
+
+      if (needsMoreFrames) {
+        rafId = window.requestAnimationFrame(tickCinema);
+      }
+    }
+
+    function startCinemaLoop() {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(tickCinema);
+      }
+    }
+
+    if (video) {
+      if (prefersReducedMotion) {
+        video.setAttribute('autoplay', '');
+        video.setAttribute('loop', '');
+        video.play().catch(() => {});
+      } else {
+        video.muted = true;
+        video.playsInline = true;
+
+        const primeVideo = () => {
+          if (video.duration && isFinite(video.duration)) {
+            videoDuration = video.duration;
+          }
+          // Play briefly to unlock hardware decoder, then settle on glowing intro or scroll time
+          const p = computeScrollProgress();
+          if (p < 0.01 && !introPlayed) {
+            introPlayed = true;
+            video.play().then(() => {
+              setTimeout(() => {
+                if (computeScrollProgress() < 0.02) {
+                  video.pause();
+                  if (video.currentTime < 1.2) {
+                    video.currentTime = INTRO_REST_TIME;
+                  }
+                } else {
+                  video.pause();
+                  startCinemaLoop();
+                }
+              }, 1450);
+            }).catch(() => {
+              video.currentTime = INTRO_REST_TIME;
+            });
+          } else {
+            video.pause();
+            startCinemaLoop();
+          }
+        };
+
+        if (video.readyState >= 1) {
+          primeVideo();
+        } else {
+          video.addEventListener('loadedmetadata', primeVideo, { once: true });
+        }
+
+        video.addEventListener('seeked', () => {
+          const t = getTargetVideoTime(smoothProgress);
+          if (Math.abs(video.currentTime - t) > 0.04) {
+            startCinemaLoop();
+          }
+        });
+
+        // Preload entire MP4 into a Blob URL in memory for instant 60fps bi-directional scrubbing
+        const srcEl = video.querySelector('source');
+        const mp4Url = (srcEl && srcEl.src) || video.currentSrc;
+        if (mp4Url && window.fetch && window.URL && window.URL.createObjectURL) {
+          fetch(mp4Url)
+            .then((res) => (res.ok ? res.blob() : null))
+            .then((blob) => {
+              if (!blob) return;
+              const blobUrl = URL.createObjectURL(blob);
+              const resumeTime = video.currentTime || INTRO_REST_TIME;
+              video.src = blobUrl;
+              video.load();
+              video.addEventListener('loadeddata', () => {
+                if (video.duration && isFinite(video.duration)) {
+                  videoDuration = video.duration;
+                }
+                const p = computeScrollProgress();
+                video.currentTime = p > 0.01 ? getTargetVideoTime(p) : resumeTime;
+                video.pause();
+                startCinemaLoop();
+              }, { once: true });
+            })
+            .catch(() => {});
+        }
+      }
+    }
+
+    window.addEventListener('scroll', () => {
+      if (video && !video.paused && computeScrollProgress() > 0.01) {
+        video.pause();
+      }
+      startCinemaLoop();
+    }, { passive: true });
+    window.addEventListener('resize', startCinemaLoop, { passive: true });
+
+    dots.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetP = parseFloat(btn.getAttribute('data-seek') || '0');
+        const scrollable = cinemaRoot.offsetHeight - window.innerHeight;
+        const top = cinemaRoot.offsetTop + scrollable * targetP;
+        window.scrollTo({ top, behavior: 'smooth' });
+      });
+    });
+
+    if (skipBtn) {
+      skipBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const after = cinemaRoot.offsetTop + cinemaRoot.offsetHeight;
+        window.scrollTo({ top: after, behavior: 'smooth' });
+      });
+    }
+
+    updateChapters(0);
+    startCinemaLoop();
+  }
+
+  /* ------------------------------------------------------------------------
+     2. HEADER SCROLL GLASS ELEVATION & STATIC HERO PARALLAX
      ------------------------------------------------------------------------ */
   const headerWrapper = doc.querySelector('.k-header-wrapper');
-  let ticking = false;
+  let headerTicking = false;
 
   function onScrollFrame() {
     const y = window.scrollY || window.pageYOffset;
     if (headerWrapper) {
-      headerWrapper.classList.toggle('is-scrolled', y > 24);
+      const cinemaEl = doc.querySelector('[data-cinema-stage]');
+      let overCinema = false;
+      if (cinemaEl && cinemaEl.offsetHeight > 0) {
+        const rect = cinemaEl.getBoundingClientRect();
+        const headerH = headerWrapper.offsetHeight || 78;
+        overCinema = rect.top <= headerH + 40 && rect.bottom > headerH + 12;
+      }
+      headerWrapper.classList.toggle('is-over-cinema', overCinema);
+      headerWrapper.classList.toggle('is-scrolled', !overCinema && y > 24);
     }
     if (!prefersReducedMotion) {
       const heroMedia = doc.querySelector('.k-hero__media');
@@ -25,19 +270,21 @@
         heroMedia.style.setProperty('--k-hero-parallax', `${(y * 0.22).toFixed(1)}px`);
       }
     }
-    ticking = false;
+    headerTicking = false;
   }
 
+  window.KatyuriSyncHeader = onScrollFrame;
+
   window.addEventListener('scroll', () => {
-    if (!ticking) {
+    if (!headerTicking) {
       window.requestAnimationFrame(onScrollFrame);
-      ticking = true;
+      headerTicking = true;
     }
   }, { passive: true });
   onScrollFrame();
 
   /* ------------------------------------------------------------------------
-     2. STAGGERED SCROLL REVEALS
+     3. STAGGERED SCROLL REVEALS
      ------------------------------------------------------------------------ */
   let revealObserver = null;
 
@@ -74,7 +321,7 @@
   initReveals();
 
   /* ------------------------------------------------------------------------
-     3. RESTRAINED 3D SCULPTURAL TILT ON EDITORIAL PILLARS
+     4. RESTRAINED 3D SCULPTURAL TILT ON EDITORIAL PILLARS
      ------------------------------------------------------------------------ */
   if (!prefersReducedMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     doc.addEventListener('mousemove', (e) => {
@@ -104,7 +351,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. AMBIENT LUXURY CURSOR RING (Desktop pointer: fine)
+     5. AMBIENT LUXURY CURSOR RING (Desktop pointer: fine)
      ------------------------------------------------------------------------ */
   if (!prefersReducedMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const cursor = doc.createElement('div');
@@ -163,7 +410,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. DRAWERS (Mobile menu, Search, Cart Bag)
+     6. DRAWERS (Mobile menu, Search, Cart Bag)
      ------------------------------------------------------------------------ */
   function openDrawer(drawerId) {
     const el = doc.getElementById(drawerId);
@@ -209,7 +456,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     6. SHOPIFY AJAX BAG QUICK-ADD & QUANTITY CONTROLS
+     7. SHOPIFY AJAX BAG QUICK-ADD & QUANTITY CONTROLS
      ------------------------------------------------------------------------ */
   async function refreshCartDrawer() {
     if (!window.KatyuriRoutes) return;

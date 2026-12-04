@@ -206,6 +206,7 @@
     if (target) {
       target.classList.add('is-active');
       if (window.KatyuriRefreshReveals) window.KatyuriRefreshReveals(target);
+      if (window.KatyuriSyncHeader) window.KatyuriSyncHeader();
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
