@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-faq",
+      "blocks": {
+        "f1": { "type": "faq", "settings": { "question": "Is all Katyuri jewellery crafted in 925 hallmarked silver?", "answer": "Yes. Every piece from the House of Katyuri is crafted in certified 925 sterling silver by master artisans of Shri Ganesh Jewellers in Ranikhet, Uttarakhand, and accompanied by a certificate of authenticity." } },
+        "f2": { "type": "faq", "settings": { "question": "How is insured shipping across India handled?", "answer": "All domestic orders ship complimentary in tamper-evident heirloom packaging via insured courier partners. Ready-to-ship pieces dispatch within 48 hours; made-to-order bridal sets ship within 10–14 business days." } },
+        "f3": { "type": "faq", "settings": { "question": "Can I request custom sizing or bespoke bridal commissions?", "answer": "Yes. Our Ranikhet atelier accepts custom necklace lengths, ring sizes, and bespoke bridal silverwork. Reach out via our Contact page or visit our showroom for a private consultation." } },
+        "f4": { "type": "faq", "settings": { "question": "How should I care for oxidized silver and polki stones?", "answer": "Store each jewel individually in the provided anti-tarnish suede pouch away from direct moisture, perfume, and sprays. Wipe gently with a soft dry cotton cloth after wear." } },
+        "f5": { "type": "faq", "settings": { "question": "What is your return and exchange policy?", "answer": "Unworn ready-to-ship pieces in original sealed packaging may be exchanged or returned within 7 days of delivery. Bespoke and custom-engraved commissions are final sale." } }
+      },
+      "block_order": ["f1", "f2", "f3", "f4", "f5"],
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}

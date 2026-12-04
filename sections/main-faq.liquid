@@ -1,0 +1,60 @@
+<section class="k-page-hero">
+  <div class="k-container">
+    <p class="k-page-eyebrow">CONCIERGE &amp; CARE</p>
+    <h1 class="k-page-title">{{ page.title | default: 'Frequently Asked Questions' }}</h1>
+    <p class="k-page-lead">Everything you need to know about our 925 hallmarked fine silver, bespoke Kumaoni commissions, and insured Pan-India delivery.</p>
+  </div>
+</section>
+
+<section class="k-container k-faq-wrap">
+  <div class="k-faq-list">
+    {%- for block in section.blocks -%}
+      <div class="k-faq-item" {{ block.shopify_attributes }}>
+        <button
+          type="button"
+          class="k-faq-trigger"
+          aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}"
+          data-faq-toggle
+        >
+          <span>{{ block.settings.question }}</span>
+          <span class="k-faq-icon" aria-hidden="true"></span>
+        </button>
+        <div class="k-faq-panel {% if forloop.first %}is-open{% endif %}">
+          <p>{{ block.settings.answer }}</p>
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+
+  <div style="text-align:center;margin-top:3rem;">
+    <a href="/pages/contact" class="k-micro-link">STILL HAVE A QUESTION? CONTACT CONCIERGE <span aria-hidden="true">&rarr;</span></a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FAQ Accordion",
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "Is all Katyuri jewellery crafted in 925 hallmarked silver?" },
+        { "type": "textarea", "id": "answer", "label": "Answer", "default": "Yes. Every piece from the House of Katyuri is crafted in certified 925 sterling silver by master artisans of Shri Ganesh Jewellers in Ranikhet, Uttarakhand." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ Accordion",
+      "blocks": [
+        { "type": "faq", "settings": { "question": "Is all Katyuri jewellery crafted in 925 hallmarked silver?", "answer": "Yes. Every piece from the House of Katyuri is crafted in certified 925 sterling silver by master artisans of Shri Ganesh Jewellers in Ranikhet, Uttarakhand, and accompanied by a certificate of authenticity." } },
+        { "type": "faq", "settings": { "question": "How is insured shipping across India handled?", "answer": "All domestic orders ship complimentary in tamper-evident heirloom packaging via insured courier partners. Ready-to-ship pieces dispatch within 48 hours; made-to-order bridal sets ship within 10–14 business days." } },
+        { "type": "faq", "settings": { "question": "Can I request custom sizing or bespoke bridal commissions?", "answer": "Yes. Our Ranikhet atelier accepts custom necklace lengths, ring sizes, and bespoke bridal silverwork. Reach out via our Contact page or visit our showroom for a private consultation." } },
+        { "type": "faq", "settings": { "question": "How should I care for oxidized silver and polki stones?", "answer": "Store each jewel individually in the provided anti-tarnish suede pouch away from direct moisture, perfume, and sprays. Wipe gently with a soft dry cotton cloth after wear." } },
+        { "type": "faq", "settings": { "question": "What is your return and exchange policy?", "answer": "Unworn ready-to-ship pieces in original sealed packaging may be exchanged or returned within 7 days of delivery. Bespoke and custom-engraved commissions are final sale." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

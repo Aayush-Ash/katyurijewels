@@ -90,6 +90,20 @@
           <span>{{ 'sections.product.shipping_note' | t }}</span>
         </div>
       </div>
+
+      <div class="k-share-bar" aria-label="Share this piece">
+        <span class="k-share-label">Share</span>
+        <button type="button" class="k-share-btn" data-share-native data-title="{{ product.title | escape }}">Share</button>
+        <a
+          class="k-share-btn"
+          target="_blank"
+          rel="noopener"
+          href="https://wa.me/?text={{ product.title | url_encode }}%20-%20{{ canonical_url | url_encode }}"
+        >
+          WhatsApp
+        </a>
+        <button type="button" class="k-share-btn" data-share-copy>Copy Link</button>
+      </div>
     </div>
   </div>
 </section>

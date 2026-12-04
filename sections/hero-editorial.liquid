@@ -30,10 +30,13 @@
 
       <div class="k-cinema__stage">
         <!-- Chapter 1 (0.0s - 3.2s): Golden Silk Title Card -->
-        <div class="k-cinema__chapter k-cinema__chapter--bottom-center" data-start="0.00" data-end="0.13">
+        <div class="k-cinema__chapter k-cinema__chapter--bottom-center" data-start="0.00" data-end="0.13" data-interactive>
           <div class="k-cinema__card">
-            <p class="k-cinema__eyebrow" style="margin-bottom:0.4rem;">THE HOUSE OF KATYURI &middot; EST. RANIKHET</p>
-            <p class="k-cinema__sub" style="font-size:0.95rem;">Scroll gently to unveil the heritage film</p>
+            <p class="k-cinema__eyebrow" style="margin-bottom:0.45rem;">THE HOUSE OF KATYURI &middot; EST. RANIKHET</p>
+            <p class="k-cinema__sub" style="font-size:0.95rem;margin-bottom:1.1rem;">Scroll gently to unveil the heritage film</p>
+            <a href="{{ section.settings.cta_link | default: routes.all_products_collection_url }}" class="k-micro-link">
+              {{ section.settings.cta_label | default: 'DISCOVER THE COLLECTION' }} <span aria-hidden="true">&rarr;</span>
+            </a>
           </div>
         </div>
 

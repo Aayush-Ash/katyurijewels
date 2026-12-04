@@ -529,4 +529,162 @@
     doc.querySelectorAll('[data-pdp-thumb]').forEach((t) => t.classList.remove('is-active'));
     thumb.classList.add('is-active');
   });
+
+  /* ------------------------------------------------------------------------
+     8. FAQ ACCORDION & SOCIAL SHARE
+     ------------------------------------------------------------------------ */
+  doc.addEventListener('click', (e) => {
+    const faqBtn = e.target.closest('[data-faq-toggle]');
+    if (faqBtn) {
+      const expanded = faqBtn.getAttribute('aria-expanded') === 'true';
+      const panel = faqBtn.nextElementSibling;
+      faqBtn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      if (panel) panel.classList.toggle('is-open', !expanded);
+      return;
+    }
+
+    const shareNative = e.target.closest('[data-share-native]');
+    if (shareNative) {
+      const title = shareNative.getAttribute('data-title') || doc.title;
+      const url = window.location.href;
+      if (navigator.share) {
+        navigator.share({ title, url }).catch(() => {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).then(() => {
+          shareNative.textContent = 'Copied';
+          setTimeout(() => (shareNative.textContent = 'Share'), 1800);
+        });
+      }
+      return;
+    }
+
+    const shareCopy = e.target.closest('[data-share-copy]');
+    if (shareCopy && navigator.clipboard) {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        shareCopy.textContent = 'Link Copied';
+        setTimeout(() => (shareCopy.textContent = 'Copy Link'), 1800);
+      });
+    }
+  });
+
+  /* ------------------------------------------------------------------------
+     9. CONSENT-AWARE ANALYTICS & COOKIE CONSENT BANNER
+     ------------------------------------------------------------------------ */
+  const CONSENT_KEY = 'katyuri_cookie_consent_v1';
+  let analyticsInitialized = false;
+
+  function loadAnalyticsScripts() {
+    if (analyticsInitialized) return;
+    analyticsInitialized = true;
+
+    // Vercel Web Analytics (safe on Vercel deployments; skipped cleanly on localhost)
+    if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+      const va = doc.createElement('script');
+      va.defer = true;
+      va.src = '/_vercel/insights/script.js';
+      doc.head.appendChild(va);
+    }
+
+    // Optional Google Analytics 4 if window.KATYURI_GA_ID is configured
+    if (window.KATYURI_GA_ID && !window.gtag) {
+      const gs = doc.createElement('script');
+      gs.async = true;
+      gs.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(window.KATYURI_GA_ID)}`;
+      doc.head.appendChild(gs);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', window.KATYURI_GA_ID, { anonymize_ip: true });
+    }
+  }
+
+  window.KatyuriAnalytics = {
+    hasConsent() {
+      try {
+        const raw = localStorage.getItem(CONSENT_KEY);
+        return raw ? Boolean(JSON.parse(raw).analytics) : false;
+      } catch (_) {
+        return false;
+      }
+    },
+    track(eventName, params = {}) {
+      if (!this.hasConsent()) return;
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', eventName, params);
+      }
+      if (typeof window.va === 'function') {
+        window.va('event', { name: eventName, data: params });
+      }
+      window.dispatchEvent(new CustomEvent('katyuri:analytics', { detail: { eventName, params } }));
+    }
+  };
+
+  const cookieBanner = doc.getElementById('KatyuriCookieBanner');
+  if (cookieBanner) {
+    const prefsPanel = doc.getElementById('KatyuriCookiePrefs');
+    const analyticsToggle = doc.getElementById('KatyuriAnalyticsToggle');
+
+    function hideCookieBanner() {
+      cookieBanner.classList.remove('is-visible');
+      cookieBanner.setAttribute('aria-hidden', 'true');
+    }
+
+    function showCookieBanner() {
+      cookieBanner.classList.add('is-visible');
+      cookieBanner.setAttribute('aria-hidden', 'false');
+    }
+
+    function saveConsent(analyticsAllowed) {
+      try {
+        localStorage.setItem(
+          CONSENT_KEY,
+          JSON.stringify({ essential: true, analytics: Boolean(analyticsAllowed), updatedAt: new Date().toISOString() })
+        );
+      } catch (_) {}
+      if (analyticsAllowed) {
+        loadAnalyticsScripts();
+        window.KatyuriAnalytics.track('page_view', { page_path: location.pathname });
+      }
+      hideCookieBanner();
+    }
+
+    let existingConsent = null;
+    try {
+      const raw = localStorage.getItem(CONSENT_KEY);
+      if (raw) existingConsent = JSON.parse(raw);
+    } catch (_) {}
+
+    if (!existingConsent) {
+      setTimeout(showCookieBanner, 900);
+    } else if (existingConsent.analytics) {
+      loadAnalyticsScripts();
+      window.KatyuriAnalytics.track('page_view', { page_path: location.pathname });
+    }
+
+    doc.addEventListener('click', (e) => {
+      if (e.target.closest('[data-cookie-open]')) {
+        e.preventDefault();
+        if (analyticsToggle && existingConsent) {
+          analyticsToggle.checked = Boolean(existingConsent.analytics);
+        }
+        showCookieBanner();
+        return;
+      }
+      if (e.target.closest('[data-cookie-accept]')) {
+        saveConsent(true);
+        return;
+      }
+      if (e.target.closest('[data-cookie-essential]')) {
+        saveConsent(false);
+        return;
+      }
+      if (e.target.closest('[data-cookie-manage]')) {
+        if (prefsPanel) prefsPanel.classList.toggle('is-open');
+        return;
+      }
+      if (e.target.closest('[data-cookie-save]')) {
+        saveConsent(analyticsToggle ? analyticsToggle.checked : false);
+      }
+    });
+  }
 })();

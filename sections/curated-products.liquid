@@ -48,6 +48,12 @@
         {%- endfor -%}
       {%- endif -%}
     </div>
+
+    <div style="text-align:center;margin-top:clamp(2rem,4vw,3rem);" data-reveal>
+      <a href="{{ selected_collection.url | default: routes.all_products_collection_url }}" class="k-micro-link">
+        EXPLORE ALL PIECES <span aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
   </div>
 </section>
 
